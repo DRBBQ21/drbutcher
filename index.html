@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DR.BUTCHER – A húsok doktora | Hamarosan nyitunk</title>
+<meta name="description" content="DR.BUTCHER, a DR.BBQ csapatának hentesboltja: Angus marha, házi füstölt áruk, olasz érlelt sonkák és saját szószok. Hamarosan nyitunk.">
+<link rel="icon" href="img/logo-blue.png">
+<link rel="canonical" href="https://drbutcher.hu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Cabin+Sketch:wght@400;700&family=Archivo:wght@400;600;700;800&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium butcher's shop window, confident and warm
+   IDEA the DR.BUTCHER menu board and the butcher's hanging rail: blue-and-white stamp print, meat on steel hooks
+   PICTURE a big white-line beef cut chart on brand blue; every cut is clickable and filters the shop
+   COLOUR brand blue #203BAE everywhere, white, deep blue ink; only the meat illustrations bring warm reds
+   TYPE Alfa Slab One (the logo's slab) + Archivo; Courier Prime only on price tags, like the printed menus
+   LAYOUT title row across the top, cut chart full width beneath; phone: title, chart, cut chips, shop in one column */
+:root{--dust:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");--smudge:radial-gradient(ellipse 60% 50% at 18% 30%,#ffffff14,transparent 70%),radial-gradient(ellipse 50% 45% at 82% 72%,#ffffff0e,transparent 70%)}
+:root{color-scheme:light;--b:#203BAE;--bd:#172c86;--ink:#121c52;--tint:#eef1fb;--line:#d3d9f2;--steel:#c9ced9;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);color:var(--b)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.blue{background:var(--dust),var(--smudge),var(--b);color:#fff}
+.blue h2{color:#fff}
+.edge{display:block;width:100%;height:18px;margin-top:-1px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid currentColor;font:700 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:none;color:inherit}
+.btn.solid{background:#fff;color:var(--b);border-color:#fff}
+.btn.pri{background:var(--b);color:#fff;border-color:var(--b)}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+
+/* header + meat hook */
+header{position:sticky;top:0;z-index:30;background:var(--dust),var(--b);color:#fff;overflow:visible}
+header::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1*clamp(10px,1.4vw,18px));height:clamp(16px,2.2vw,30px);background:url(img/stroke-b-full.png) center top/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px #0003)}
+footer{position:relative}
+.brush{display:block;height:clamp(48px,6vw,96px);background:var(--dust),var(--b);-webkit-mask:url(img/stroke-a.png) center/100% 100% no-repeat,linear-gradient(transparent 0 72%,#000 72%);mask:url(img/stroke-a.png) center/100% 100% no-repeat,linear-gradient(transparent 0 72%,#000 72%);pointer-events:none}
+.brush.dn{transform:scaleY(-1);margin-top:-1px}
+.brush.up{margin-bottom:-1px}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin-inline:auto;padding:14px max(5vw,16px) 10px;padding-right:calc(max(5vw,16px) + 140px);position:relative}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{width:74px;height:auto}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{padding:8px 9px;border-radius:999px;text-decoration:none;font:400 13px/1 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+nav.main a:hover{background:#ffffff1f}
+.hook{position:absolute;right:max(5vw,16px);top:4px;width:132px;height:74px;border:0;background:none;cursor:pointer;padding:0;color:#fff}
+.hook svg.bd{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 4px #0003)}
+#bcl{transform-box:view-box;transform-origin:126px 13px;transform:rotate(4deg);transition:transform .25s}
+.hook:hover #bcl,.hook:focus-visible #bcl{transform:rotate(18deg)}
+.cnt{position:absolute;left:-8px;top:30px;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:#fff;color:var(--b);font:700 15px "Courier Prime",monospace;display:grid;place-items:center;box-shadow:0 2px 0 #0003}
+.hook .lbl{position:absolute;right:140px;top:26px;width:200px;text-align:right;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+.hook:hover .lbl{opacity:.9}
+#mc{position:fixed;left:0;top:0;width:58px;z-index:45;pointer-events:none;opacity:0}
+#mc svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:96% 33%;filter:drop-shadow(0 3px 3px #0006)}
+nav.main a,.subnav a,#tabs .chip{position:relative}
+#tabs .chip{font:400 14px/1 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.03em}
+nav.main a::after,.subnav a::after,#tabs .chip::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:currentColor;transform:rotate(-9deg) scaleX(0);opacity:0;pointer-events:none}
+.nv-hit{animation:nvhit .36s}
+.nv-hit::after{animation:slash .5s ease-out}
+@keyframes nvhit{0%{transform:none}30%{transform:translateY(3px) scaleY(.92)}65%{transform:translateY(-1px)}100%{transform:none}}
+@keyframes slash{0%{transform:rotate(-9deg) scaleX(0);opacity:1}40%{transform:rotate(-9deg) scaleX(1);opacity:1}100%{transform:rotate(-9deg) scaleX(1);opacity:0}}
+.subnav{display:none}
+
+/* banner */
+.ban{position:relative;display:grid;background:var(--bd);color:#fff;overflow:hidden}
+.sl{grid-area:1/1;position:relative;display:grid;min-height:clamp(420px,44vw,580px);opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.sl.on{opacity:1;visibility:visible;z-index:1}
+.sl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,30% 55%);transform:scale(1.07);transition:transform 7s ease-out}
+.sl.on>img{transform:scale(1)}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#172c8600 26%,#172c86b8 50%,#172c86f2 70%)}
+.bt{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:center;width:100%;max-width:1240px;margin-inline:auto;padding:clamp(40px,5vw,72px) max(5vw,16px) clamp(64px,6vw,84px)}
+.bnav{position:absolute;z-index:3;left:max(5vw,16px);bottom:14px;display:flex;align-items:center;gap:4px}
+.bnav>button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffffaa;background:#172c8699;color:#fff;font:700 20px Archivo,sans-serif;cursor:pointer}
+.bnav>button:hover{background:#172c86}
+#bdots{display:flex}
+#bdots button{width:34px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+#bdots i{display:block;width:10px;height:10px;border-radius:999px;background:#ffffff88;transition:width .3s,background .3s}
+#bdots [aria-current=true] i{width:26px;background:#fff}
+.bt>div{width:min(500px,100%)}
+.stamp{display:inline-block;border:2px solid #fff;border-radius:999px;padding:5px 14px;font:400 14px "Alfa Slab One",Georgia,serif;transform:rotate(-3deg);margin-bottom:14px}
+.ban h2{color:#fff;font-size:clamp(30px,3.8vw,48px)}
+.ban p{margin:14px 0 18px;font-size:17px;max-width:46ch}
+.bp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.bp a{text-decoration:none;font-size:13px;font-weight:700;display:grid;gap:6px;text-align:center}
+.bp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:2px solid #ffffff99;transition:transform .2s,border-color .2s}
+.bp a:hover img{transform:translateY(-3px);border-color:#fff}
+@media(max-width:760px){.sl{min-height:0;align-content:start}.sl>img{position:relative;height:auto;aspect-ratio:3/2;grid-area:1/1}.sl::after{display:none}.bt{grid-area:2/1;background:var(--dust),var(--b);justify-content:flex-start;padding-bottom:28px}.bnav{left:auto;right:10px;bottom:auto;top:calc((100vw - 0px)*2/3 - 54px)}}
+
+/* hero */
+.hero{padding-bottom:20px}
+.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(34px,4.6vw,54px)}
+.hero p{margin:0 0 18px;font-size:17px;max-width:60ch;opacity:.95}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.cow{margin-top:26px;position:relative}
+.cow>svg{width:100%;height:auto;display:block}
+.cut{fill:transparent;cursor:pointer;transition:opacity .2s}
+.cut:hover,.cut:focus{fill:#ffffff24;outline:none}
+.cut.on{fill:#ffffff38}
+.cowimg{position:relative;max-width:1100px;margin-inline:auto}
+.cowimg img{width:100%;height:auto;display:block}
+.cowimg svg{position:absolute;inset:0;width:100%;height:100%}
+.cl{fill:#fff;font-family:"Cabin Sketch",Caveat,cursive;font-weight:700;text-anchor:middle;dominant-baseline:middle;pointer-events:none;letter-spacing:.02em}
+.ttl{fill:#fff;font-family:"Cabin Sketch",cursive;font-weight:700;text-anchor:middle}
+.hw{fill:#fff;font:700 30px Caveat,"Comic Sans MS",cursive}
+.ln{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.cap b{font-family:Caveat,cursive!important;font-weight:700!important;font-size:28px!important}
+.cap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:2px solid #ffffff55;padding-top:12px;margin-top:6px}
+.cap b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--b);font:600 15px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.blue .chip{background:none;border-color:#ffffff66;color:#fff}
+.blue .chip.on{background:#fff;color:var(--b)}
+.flag{width:24px;height:16px;border-radius:2px;flex:none;box-shadow:0 0 0 1px #0002}
+.cutchips{display:none;margin-top:12px}
+
+/* origins */
+.orig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+.oc{border:2px solid var(--b);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.oc .flag{width:42px;height:28px}
+.oc h3{font-size:22px;color:var(--b)}
+.oc p{margin:0;font-size:15px;flex:1}
+.oc button{align-self:flex-start;border:0;background:none;color:var(--b);font:700 15px Archivo,sans-serif;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.lead{max-width:62ch;font-size:17px;margin:12px 0 0}
+
+/* shop */
+.shophd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.tools input,.tools select,.f input,.f select,.f textarea{font:16px Archivo,sans-serif;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
+.tools input{flex:1 1 220px}
+.sample{font-size:13px;opacity:.75;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:22px}
+.card{border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--b);transform:translateY(-2px)}
+.ill{background:var(--dust),var(--smudge),var(--b);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.ill{overflow:hidden}
+.ill>svg:first-child{width:80%;height:auto}
+.ill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ill>img{transform:scale(1.04)}
+.li .th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;display:block}
+.credits{margin-top:18px;color:#fff;font-size:13px}
+.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.credits ul{columns:2 260px;padding-left:18px;margin:6px 0 0}
+.credits a{color:#fff}
+.ill .flag{position:absolute;left:12px;top:12px;width:30px;height:20px}
+.ill .ct{position:absolute;right:10px;top:10px;font-size:13px;font-weight:700;color:var(--b);background:#fff;border-radius:999px;padding:2px 10px}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font:800 17px/1.25 Archivo,sans-serif;color:var(--ink);letter-spacing:0}
+.cb .d{margin:0;font-size:14px;line-height:1.45;opacity:.8;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.tag{font:700 19px "Courier Prime",monospace;color:var(--b);white-space:nowrap}
+.tag small{display:block;font:600 13px Archivo,sans-serif;color:var(--ink);opacity:.7}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--b);color:#fff;font:700 15px Archivo,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.add:hover{background:var(--bd)}
+.add svg{width:14px;height:20px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;border:2px dashed var(--line);border-radius:16px}
+
+/* prescription banner */
+.rxb{background:#fff}
+.rx{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,3vw,40px);align-items:center;border:3px solid var(--b);border-radius:22px;padding:0 clamp(16px,3vw,36px) 26px;overflow:hidden;background:#fff}
+.rxh{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;background:var(--dust),var(--b);color:#fff;margin:0 calc(-1*clamp(16px,3vw,36px));padding:10px clamp(16px,3vw,36px);font:400 15px "Alfa Slab One",serif;text-transform:uppercase;letter-spacing:.04em}
+.rxh img{width:44px}
+.rxh span{display:flex;align-items:center;gap:10px}
+.doc svg{width:100%;height:auto;max-height:380px;display:block;overflow:visible}
+.rp{font:400 clamp(54px,7vw,80px)/.9 "Alfa Slab One",serif;color:var(--b);margin:0}
+.rxt h2{margin:6px 0 10px}
+.hand{list-style:none;padding:0;margin:0 0 10px;font:700 clamp(22px,2.4vw,27px)/1.25 Caveat,cursive;color:#1b2f9c}
+.hand li{border-bottom:1.5px dashed var(--line);padding:4px 0}
+.sig{font:700 22px Caveat,cursive;color:#1b2f9c;margin:6px 0 16px}
+.sig span{display:inline-block;margin-left:10px;transform:rotate(-4deg);font-size:28px}
+.bottles{display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.bottles svg{width:clamp(44px,5vw,64px);height:auto;transform-origin:50% 100%;animation:bt 1.8s ease-in-out infinite alternate}
+.bottles svg:nth-child(2){animation-delay:.3s}.bottles svg:nth-child(3){animation-delay:.6s}.bottles svg:nth-child(4){animation-delay:.9s}.bottles svg:nth-child(5){animation-delay:1.2s}
+@keyframes bt{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+.ekg{grid-column:1/-1;width:100%;height:46px;display:block}
+.ekg path{fill:none;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:260 1400;animation:ekg 2.6s linear infinite}
+.ekg .base{stroke:var(--line);stroke-dasharray:none;animation:none}
+@keyframes ekg{from{stroke-dashoffset:260}to{stroke-dashoffset:-1400}}
+#dbody{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px)}}
+#darm{transform-box:view-box;transform-origin:214px 178px;animation:wave 1.3s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(8deg)}}
+#deyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+#dmir{animation:shine 2.2s ease-in-out infinite}
+@keyframes shine{0%,100%{opacity:.25}50%{opacity:.95}}
+#dsteth{transform-box:view-box;transform-origin:166px 170px;animation:wave 2s ease-in-out infinite alternate-reverse}
+.ill svg.sb,.ill>svg.sb:first-child{width:auto!important;height:82%!important;max-width:86%;margin:auto;display:block}
+@media(max-width:900px){.rx{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.bottles{grid-column:1/-1}}
+@media(max-width:600px){.rx{grid-template-columns:minmax(0,1fr)}.doc svg{max-height:260px}.pillars{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.blue p{opacity:.95}
+.list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{padding-left:28px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border:3px solid currentColor;border-radius:50%}
+.fam{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.fam img{width:170px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.pillars div{border-top:4px solid var(--b);padding-top:12px}
+.pillars b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:20px;color:var(--b);margin-bottom:4px}
+
+footer .cols{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:32px}
+footer img{width:130px}
+footer h3{font-size:20px;margin-bottom:10px}
+footer p{margin:0 0 6px}
+footer .nw{white-space:nowrap}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:#0a123d88;z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.scrim.open{opacity:1;pointer-events:auto}
+aside.cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:50;transform:translateX(105%);transition:transform .3s,visibility .3s;visibility:hidden;display:flex;flex-direction:column}
+aside.cart.open{transform:none;visibility:visible}
+.ch{background:var(--b);color:#fff;padding:16px 18px 0;position:relative}
+.ch h2{color:#fff;font-size:26px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:2px solid #ffffff77;background:none;color:#fff;font-size:22px;cursor:pointer}
+.mrail{margin:12px 0 16px;padding:12px 14px;border-radius:14px;background:linear-gradient(#f0cf9c,#d4a466);box-shadow:0 5px 0 #a8743d;display:flex;gap:10px;align-items:center;overflow-x:auto;min-height:90px;color:#5a3a16;font-weight:700}
+.mh{flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;box-shadow:0 3px 5px #0004;background:var(--b);display:grid;place-items:center}
+.mh img{width:64px;height:64px;object-fit:cover;display:block}
+.mh svg{width:56px;height:auto}
+.cbody{flex:1;overflow-y:auto;padding:16px 18px}
+.li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li .th{background:var(--dust),var(--b);border-radius:10px;padding:4px}
+.li b{display:block;font-size:15px;line-height:1.3}
+.li small{opacity:.75;font-size:13px}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--b);font-weight:800;cursor:pointer}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.lp{grid-column:2/4;display:flex;justify-content:space-between;font-size:14px}
+.lp button{border:0;background:none;color:var(--b);text-decoration:underline;cursor:pointer;font:600 14px Archivo,sans-serif;padding:0}
+.cf{border-top:2px solid var(--line);padding:14px 18px 18px;display:grid;gap:6px}
+.sum{display:flex;justify-content:space-between}
+.sum.t{font:700 20px "Courier Prime",monospace;color:var(--b)}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.f .opts{display:grid;gap:8px}
+.f .opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer}
+.f .opt:has(input:checked){border-color:var(--b);background:var(--tint)}
+.f .opt input{min-height:0;width:18px;height:18px;accent-color:var(--b)}
+.f .opt small{display:block;font-weight:400;opacity:.75}
+.err{color:#b4102a;font-size:14px;font-weight:600;min-height:1em}
+.done{text-align:center;padding:24px 8px}
+.done .no{font:700 24px "Courier Prime",monospace;color:var(--b)}
+#chop{position:fixed;inset:0;z-index:80;display:none;pointer-events:none;overflow:hidden}
+#chop .ct,#chop .cb2{position:absolute;left:0;right:0;height:50%;background:var(--dust),var(--smudge),var(--b);overflow:hidden}
+#chop .ct{top:0;box-shadow:0 2px 0 #ffffff30}
+#chop .cb2{bottom:0}
+#chop img{position:absolute;left:50%;width:220px;margin-left:-110px}
+#chop .ct img{bottom:-96px}
+#chop .cb2 img{top:-96px}
+#chop .seam{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#fff;transform:scaleX(0);box-shadow:0 0 18px #fff}
+#chop .kw{position:absolute;left:50%;top:50%;width:min(520px,74vw);transform:translate(-39%,-87.5%)}
+#chop .cleaver{width:100%;height:auto;display:block;transform-origin:96% 33%;filter:drop-shadow(0 12px 14px #0007)}
+.fly{position:fixed;left:0;top:0;z-index:60;pointer-events:none;transform-origin:0 0}
+.fly svg{width:100%;height:auto}
+@media(max-width:1000px){.orig{grid-template-columns:repeat(3,minmax(0,1fr))}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1200px){nav.main{display:none}.subnav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}.subnav a{flex:none;padding:7px 12px;border:1.5px solid #ffffff66;border-radius:999px;text-decoration:none;font:400 13px/1 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.03em}}
+@media(max-width:860px){.subnav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}.subnav a{flex:none;padding:7px 12px;border:1.5px solid #ffffff66;border-radius:999px;text-decoration:none;font:400 13px/1 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.03em}.htop,.two{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hook{width:104px;height:60px}.hd{padding-right:calc(16px + 110px)}.cnt{top:22px}.orig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cl{display:none}.cutchips{display:flex}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.cb{padding:10px}.row{flex-direction:column;align-items:stretch}.add{justify-content:center}.logo img{width:60px}footer .cols{grid-template-columns:minmax(0,1fr)}.hook .lbl{display:none}}
+@media(max-width:380px){.grid,.orig{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.soonbar{background:#fff;color:var(--b);text-align:center;font:700 16px Archivo,sans-serif;padding:10px 16px}
+.soon{font:700 14px Archivo,sans-serif;color:var(--b);border:2px solid var(--line);border-radius:999px;padding:8px 14px}
+#hook,#sort{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="11" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.8 0 0 0 -.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+<filter id="chalk-s" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.6 0 0 0 -.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+<filter id="chalk-c" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="2" seed="13" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.9 0 0 0 -.62" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+<pattern id="hatch2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 2.5H5" stroke="#fff" stroke-width="1.1" opacity=".55"/></pattern>
+<linearGradient id="cvS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".45" stop-color="#cfd5df"/><stop offset="1" stop-color="#a3acbb"/></linearGradient>
+<linearGradient id="cvSh" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".33" stop-color="#fff" stop-opacity=".6"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset=".76" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="cvE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a9"/><stop offset=".3" stop-color="#e3e8ef"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="cvW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e462a"/><stop offset=".5" stop-color="#4a2c18"/><stop offset="1" stop-color="#2b190d"/></linearGradient>
+<radialGradient id="cvR" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d7dce4"/><stop offset="1" stop-color="#7d8696"/></radialGradient>
+<pattern id="cvBr" width="8" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5H8" stroke="#fff" stroke-width=".6" opacity=".3"/></pattern>
+<symbol id="clv" viewBox="0 0 300 160">
+<ellipse cx="120" cy="152" rx="108" ry="5" fill="#000" opacity=".12"/>
+<path d="M16 18H184Q198 18 200 32L202 112Q202 128 188 134Q140 146 34 145Q14 145 11 128L10 26Q10 18 16 18Z" fill="url(#cvS)" stroke="#7d8696" stroke-width="1.5"/>
+<path d="M16 18H184Q198 18 200 32L202 112Q202 128 188 134Q140 146 34 145Q14 145 11 128L10 26Q10 18 16 18Z" fill="url(#cvBr)"/>
+<path d="M16 18H184Q198 18 200 32L202 112Q202 128 188 134Q140 146 34 145Q14 145 11 128L10 26Q10 18 16 18Z" fill="url(#cvSh)"/>
+<path d="M11 116Q13 127 34 128Q140 129 188 119L202 106V112Q202 128 188 134Q140 146 34 145Q14 145 11 128Z" fill="url(#cvE)"/>
+<path d="M12 116Q14 127 34 128Q140 129 188 119L201 107" fill="none" stroke="#8f99a9" stroke-width="1.2" opacity=".8"/>
+<path d="M15 141Q30 145 60 145Q140 145 188 134Q200 128 202 115" fill="none" stroke="#fff" stroke-width="2.2"/>
+<path d="M17 20.5H183Q195 20.5 197.5 32" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>
+<circle cx="38" cy="46" r="11" fill="#2b313d" stroke="#8f99a9" stroke-width="2"/><path d="M29.5 52a11 11 0 0 0 16 3" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+<path d="M96 70h8v-8h8v8h8v8h-8v8h-8v-8h-8z" fill="#203BAE" opacity=".9"/>
+<path d="M199 26Q209 28 217 35V69Q209 76 199 78Z" fill="url(#cvS)" stroke="#7d8696" stroke-width="1.2"/>
+<path d="M214 30Q252 22 288 26Q299 28 299 52Q299 76 288 78Q252 82 214 74Z" fill="url(#cvW)" stroke="#1f1209" stroke-width="1.3"/>
+<path d="M220 38Q250 31 286 34M222 66Q255 72 290 68M228 44Q256 39 282 41M230 61Q258 64 284 62" fill="none" stroke="#8a5a35" stroke-width="1.1" opacity=".6"/>
+<path d="M216 52Q255 50.5 298 52" fill="none" stroke="#c5ccd7" stroke-width="2.4"/>
+<path d="M218 33Q250 25 286 29" fill="none" stroke="#fff" stroke-width="2.2" opacity=".25"/>
+<circle cx="234" cy="52" r="5.2" fill="url(#cvR)" stroke="#6d7584" stroke-width=".8"/><circle cx="256" cy="52" r="5.2" fill="url(#cvR)" stroke="#6d7584" stroke-width=".8"/><circle cx="278" cy="52" r="5.2" fill="url(#cvR)" stroke="#6d7584" stroke-width=".8"/>
+</symbol>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 5H10" stroke="#fff" stroke-width="2.4" opacity=".5"/></pattern>
+</defs></svg>
+<div class="soonbar">Hamarosan nyitunk! Nézz körül a kínálatunkban.</div>
+<header>
+  <div class="hd">
+    <a class="logo" href="#top" aria-label="DR.BUTCHER kezdőlap"><img src="img/logo-white.png" alt="DR.BUTCHER – A húsok doktora"></a>
+    <nav class="main" aria-label="Fő menü">
+      <a href="#webshop" data-cat="all">Kínálat</a>
+      <a href="#webshop" data-cat="angus">Angus marha</a>
+      <a href="#webshop" data-cat="hazi">Házi magyaros</a>
+      <a href="#webshop" data-cat="olasz">Olasz érlelt</a>
+      <a href="#szoszok">Szószok</a>
+      <a href="#rolunk">Rólunk</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <button class="hook" id="hook" aria-label="Kosár megnyitása">
+      <svg class="bd" viewBox="0 0 132 74" aria-hidden="true"><defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d4a4"/><stop offset="1" stop-color="#d3a163"/></linearGradient><linearGradient id="stl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".6" stop-color="#ccd2dc"/><stop offset="1" stop-color="#97a0b0"/></linearGradient></defs>
+      <path d="M6 46Q6 38 14 38H104Q110 38 114 42L124 48Q128 51 124 54L114 60Q110 64 104 64H14Q6 64 6 56Z" fill="#9c6a35"/>
+      <path d="M6 42Q6 34 14 34H104Q110 34 114 38L124 44Q128 47 124 50L114 56Q110 60 104 60H14Q6 60 6 52Z" fill="url(#wood)"/>
+      <path d="M14 39q30-2 58 1t34 0M15 47q28 2 54-1t36 1M14 54q32-2 66 1" stroke="#b7834a" stroke-width=".9" fill="none" opacity=".55"/>
+      <circle cx="116" cy="47" r="3.2" fill="#203BAE"/>
+      <g id="bitem" transform="translate(20 15) scale(.5)"></g><g id="bcuts" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"></g>
+      <g id="bcl"><use href="#clv" x="54" y="0" width="72" height="38.4"/></g></svg>
+      <span class="cnt" id="cnt">0</span>
+      <span class="lbl" id="hlbl">Üres a deszka</span>
+    </button>
+  </div>
+  <nav class="subnav" aria-label="Menü">
+    <a href="#webshop" data-cat="all">Kínálat</a><a href="#webshop" data-cat="angus">Angus</a><a href="#webshop" data-cat="hazi">Házi</a><a href="#webshop" data-cat="olasz">Olasz</a><a href="#szoszok">Szószok</a><a href="#rolunk">Rólunk</a><a href="#kapcsolat">Kapcsolat</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="ban" id="ban" aria-roledescription="carousel" aria-label="Kiemelt ajánlatok" tabindex="-1">
+  <div class="sl on" aria-roledescription="slide" aria-label="1 / 4">
+    <img src="img/banner.jpg" width="1800" height="1200" alt="Márványozott rostélyos egyben a vágódeszkán, mögötte bárd">
+    <div class="bt"><div>
+      <span class="stamp">Hamarosan a pultban · saját vágás</span>
+      <h2>Rib-eye, hátszín, fehérpecsenye és burgerhús, frissen a pultból</h2>
+      <p>Ezeket a darabokat mi vágjuk, mi csomagoljuk, és mi is fotóztuk. Válaszd ki a kedvencedet, a többit mi intézzük.</p>
+      <div class="bp"><a href="#webshop" data-cat="friss"><img src="img/p/own-ribeye.jpg" alt=""><span>Rib-eye</span></a><a href="#webshop" data-cat="friss"><img src="img/p/own-hatszin.jpg" alt=""><span>Hátszín</span></a><a href="#webshop" data-cat="friss"><img src="img/p/own-feherpecsenye.jpg" alt=""><span>Fehérpecsenye</span></a><a href="#webshop" data-cat="friss"><img src="img/p/own-burger.jpg" alt=""><span>Burgerhús</span></a></div>
+      <div class="acts"><a class="btn solid" href="#webshop" data-cat="friss">Friss vágások</a><a class="btn" href="#webshop" data-cat="all">Teljes kínálat</a></div>
+    </div></div>
+  </div>
+  <div class="sl" aria-roledescription="slide" aria-label="2 / 4" style="--pos:20% 50%">
+    <img src="img/banner2.jpg" width="1800" height="1200" alt="Vastagra vágott, márványozott rib-eye szeletek egy fémtálcán" loading="lazy">
+    <div class="bt"><div>
+      <span class="stamp">Rib-Eye steak</span>
+      <h2>Márványozottság, amit már a pultban látsz</h2>
+      <p>Vastagra vágott rib-eye szeletek, egyenként kimérve. Kb. 300 g.</p>
+      <div class="acts"><a class="btn solid" href="#webshop" data-bcut="rostelyos">Rostélyos vágások</a><a class="btn" href="#webshop" data-cat="friss">Friss vágás</a></div>
+    </div></div>
+  </div>
+  <div class="sl" aria-roledescription="slide" aria-label="3 / 4" style="--pos:30% 50%">
+    <img src="img/banner3.jpg" width="1800" height="1200" alt="Hamburgerpogácsák sütőpapírral rétegezve egy tálcán" loading="lazy">
+    <div class="bt"><div>
+      <span class="stamp">Hamburgerhús</span>
+      <h2>Burgerpogácsa frissen darált marhából</h2>
+      <p>Sütőpapírral rétegezve, egyenesen a grillre. 4 × 180 g.</p>
+      <div class="acts"><a class="btn solid" href="#webshop" data-cat="friss">Megnézem a burgerhúst</a><a class="btn" href="#szoszok">Szósz mellé</a></div>
+    </div></div>
+  </div>
+  <div class="sl" aria-roledescription="slide" aria-label="4 / 4" style="--pos:35% 50%">
+    <img src="img/banner4.jpg" width="1800" height="1200" alt="Tomahawk steak felülről egy fa vágódeszkán" loading="lazy">
+    <div class="bt"><div>
+      <span class="stamp">Grillre készen</span>
+      <h2>Tomahawk: a csontos rostélyos, ami az asztal közepére kerül</h2>
+      <p>Hosszú csonttal, kb. 1,1 kg. Lassan füstölve vagy forró grillen.</p>
+      <div class="acts"><a class="btn solid" href="#webshop" data-bcut="rostelyos">Tomahawk és rostélyos</a><a class="btn" href="#webshop" data-cat="all">Teljes kínálat</a></div>
+    </div></div>
+  </div>
+  <div class="bnav"><button id="bprev" aria-label="Előző ajánlat">‹</button><div id="bdots"></div><button id="bnext" aria-label="Következő ajánlat">›</button></div>
+</section>
+
+<section class="band blue hero">
+  <div class="wrap">
+    <div class="htop">
+      <h1>Prémium hentesáru, a világ legjobb Angus marháitól a házi füstölt kolbászig</h1>
+      <div>
+        <p>A DR.BBQ csapatának hentesboltja, hamarosan nyitunk. Amerikai, ausztrál, ír, olasz és brazil Angus marha, házi magyaros kolbászok és füstölt áruk, olasz érlelt sonkák és saját DR.BUTCHER szószok.</p>
+        <div class="acts"><a class="btn solid" href="#webshop" data-cat="all">Megnézem a kínálatot</a><a class="btn" href="#eredet">Honnan jön a hús?</a></div>
+      </div>
+    </div>
+    <div class="cow">
+      <div class="cowimg"><img src="img/marha.png" width="1246" height="830" alt="Marha vágási térkép krétával: nyak, rostélyos, bélszín, hátszín, vastag fartő, comb, szegy, lágyék, lábszár"><svg id="cow" viewBox="0 0 1246 830" role="group" aria-label="Marha vágási térkép: kattints egy részre a termékekért"></svg></div>
+      <div class="cap"><span id="capt"><b>Válassz egy vágást</b> &nbsp;a marhán, és megmutatjuk, mi van belőle a pultban.</span><div class="chips" id="hflags"></div></div>
+      <div class="chips cutchips" id="cutchips"></div>
+    </div>
+  </div>
+</section>
+<div class="brush dn" aria-hidden="true"></div>
+
+<section class="band rxb" id="szoszok" aria-labelledby="rx-t">
+  <div class="wrap rx">
+    <div class="rxh"><span><img src="img/logo-white.png" alt="">DR.BUTCHER · A húsok doktora</span><span>Recept</span></div>
+    <div class="doc"><svg viewBox="0 0 300 370" role="img" aria-label="Dr. Butcher, fehér köpenyes hentesdoktor, kezében DR.BUTCHER szósszal">
+<ellipse cx="150" cy="356" rx="104" ry="10" fill="#203BAE" opacity=".12"/>
+<g id="dbody">
+<g id="darmL"><path d="M92 172Q62 206 64 262L90 264Q92 222 112 194Z" fill="#fff" stroke="#c9d1ee" stroke-width="2"/><circle cx="77" cy="270" r="13" fill="#f2c9a8"/>
+<g transform="translate(22 256) rotate(-8)"><use href="#clv" width="64" height="34"/></g></g>
+<path d="M66 214Q68 170 112 160H188Q232 170 234 214L246 350H54Z" fill="#fff" stroke="#c9d1ee" stroke-width="2.5"/>
+<path d="M128 160L150 232L172 160Z" fill="#203BAE"/><path d="M145 170H155L159 214L150 226L141 214Z" fill="#c8102e"/>
+<path d="M112 160L150 244L127 176Z" fill="#eef1fb" stroke="#c9d1ee" stroke-width="2"/><path d="M188 160L150 244L173 176Z" fill="#eef1fb" stroke="#c9d1ee" stroke-width="2"/>
+<path d="M150 244V350" stroke="#c9d1ee" stroke-width="2.5"/><circle cx="160" cy="262" r="3" fill="#c9d1ee"/><circle cx="160" cy="296" r="3" fill="#c9d1ee"/>
+<rect x="176" y="250" width="34" height="28" rx="3" fill="#fff" stroke="#c9d1ee" stroke-width="2"/><rect x="182" y="240" width="5" height="16" rx="2" fill="#203BAE"/><rect x="191" y="243" width="5" height="13" rx="2" fill="#c8102e"/>
+<rect x="90" y="252" width="46" height="16" rx="3" fill="#203BAE"/><text x="113" y="264" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="10" fill="#fff">DR.B</text>
+<rect x="137" y="138" width="26" height="26" fill="#e9b994"/>
+<g id="dsteth"><path d="M118 164Q108 214 140 226" fill="none" stroke="#2b2f3a" stroke-width="4" stroke-linecap="round"/><path d="M182 164Q194 206 168 216V236" fill="none" stroke="#2b2f3a" stroke-width="4" stroke-linecap="round"/><circle cx="168" cy="244" r="9" fill="#c9ced9" stroke="#2b2f3a" stroke-width="3"/></g>
+<circle cx="102" cy="110" r="10" fill="#e9b994"/><circle cx="198" cy="110" r="10" fill="#e9b994"/>
+<circle cx="150" cy="106" r="50" fill="#f2c9a8"/>
+<path d="M102 98Q106 52 150 52Q194 52 198 98Q188 74 150 74Q112 74 102 98Z" fill="#3b2c24"/>
+<path d="M104 86Q150 64 196 86" fill="none" stroke="#8e97a8" stroke-width="5"/>
+<circle cx="150" cy="70" r="15" fill="#c9ced9" stroke="#8e97a8" stroke-width="3"/><circle id="dmir" cx="146" cy="66" r="6" fill="#fff"/>
+<path d="M124 96q8-5 16 0M160 96q8-5 16 0" fill="none" stroke="#3b2c24" stroke-width="3.5" stroke-linecap="round"/>
+<g id="deyes"><ellipse cx="132" cy="110" rx="5" ry="6.5" fill="#1a1f3d"/><ellipse cx="168" cy="110" rx="5" ry="6.5" fill="#1a1f3d"/></g>
+<circle cx="120" cy="126" r="8" fill="#e98a7a" opacity=".3"/><circle cx="180" cy="126" r="8" fill="#e98a7a" opacity=".3"/>
+<path d="M150 112q4 10 0 16" fill="none" stroke="#d9a07e" stroke-width="3" stroke-linecap="round"/>
+<path d="M124 134Q138 124 150 132Q162 124 176 134Q164 146 150 138Q136 146 124 134Z" fill="#3b2c24"/>
+<path d="M138 144Q150 154 162 144" fill="none" stroke="#9c4a3a" stroke-width="3" stroke-linecap="round"/>
+<g id="darm"><path d="M206 170Q240 162 254 124L276 132Q262 186 224 204Z" fill="#fff" stroke="#c9d1ee" stroke-width="2"/><circle cx="265" cy="120" r="13" fill="#f2c9a8"/>
+<g transform="translate(236 6)"><g transform="translate(0 0) scale(1)"><path d="M14 44Q14 36 22 34V22H38V34Q46 36 46 44V108Q46 114 40 114H20Q14 114 14 108Z" fill="#5a1d12"/><rect x="20" y="10" width="20" height="13" rx="2.5" fill="#203BAE"/><rect x="18" y="46" width="4" height="58" rx="2" fill="#fff" opacity=".28"/><rect x="16" y="58" width="28" height="36" rx="3" fill="#fff"/><path d="M27 64h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#203BAE"/><path d="M20 78h20M22 84h16M24 89h12" stroke="#203BAE" stroke-width="2"/></g></g><path d="M256 116q8-6 18-2" stroke="#e9b994" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+</g></svg></div>
+    <div class="rxt">
+      <p class="rp">Rp.</p>
+      <h2 id="rx-t">Saját DR.BUTCHER szószok, minden húshoz</h2>
+      <ul class="hand"><li>Klasszikus BBQ: brisketre, oldalasra</li><li>Csípős chipotle: burgerre, szárnyra</li><li>Borsos steak szósz: a ribeye mellé</li></ul>
+      <p class="sig">S.: sütés után bőven, korlátlanul ismételhető. <span>Dr. Butcher</span></p>
+      <a class="btn pri" href="#webshop" data-cat="szosz">Megnézem a szószokat</a>
+    </div>
+    <div class="bottles" aria-hidden="true"><svg viewBox="0 0 60 120"><g transform="translate(0 0) scale(1)"><path d="M14 44Q14 36 22 34V22H38V34Q46 36 46 44V108Q46 114 40 114H20Q14 114 14 108Z" fill="#5a1d12"/><rect x="20" y="10" width="20" height="13" rx="2.5" fill="#203BAE"/><rect x="18" y="46" width="4" height="58" rx="2" fill="#fff" opacity=".28"/><rect x="16" y="58" width="28" height="36" rx="3" fill="#fff"/><path d="M27 64h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#203BAE"/><path d="M20 78h20M22 84h16M24 89h12" stroke="#203BAE" stroke-width="2"/></g></svg><svg viewBox="0 0 60 120"><g transform="translate(0 0) scale(1)"><path d="M14 44Q14 36 22 34V22H38V34Q46 36 46 44V108Q46 114 40 114H20Q14 114 14 108Z" fill="#8b2a10"/><rect x="20" y="10" width="20" height="13" rx="2.5" fill="#203BAE"/><rect x="18" y="46" width="4" height="58" rx="2" fill="#fff" opacity=".28"/><rect x="16" y="58" width="28" height="36" rx="3" fill="#fff"/><path d="M27 64h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#203BAE"/><path d="M20 78h20M22 84h16M24 89h12" stroke="#203BAE" stroke-width="2"/></g></svg><svg viewBox="0 0 60 120"><g transform="translate(0 0) scale(1)"><path d="M14 44Q14 36 22 34V22H38V34Q46 36 46 44V108Q46 114 40 114H20Q14 114 14 108Z" fill="#4a3020"/><rect x="20" y="10" width="20" height="13" rx="2.5" fill="#203BAE"/><rect x="18" y="46" width="4" height="58" rx="2" fill="#fff" opacity=".28"/><rect x="16" y="58" width="28" height="36" rx="3" fill="#fff"/><path d="M27 64h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#203BAE"/><path d="M20 78h20M22 84h16M24 89h12" stroke="#203BAE" stroke-width="2"/></g></svg><svg viewBox="0 0 60 120"><g transform="translate(0 0) scale(1)"><path d="M14 44Q14 36 22 34V22H38V34Q46 36 46 44V108Q46 114 40 114H20Q14 114 14 108Z" fill="#c4931c"/><rect x="20" y="10" width="20" height="13" rx="2.5" fill="#203BAE"/><rect x="18" y="46" width="4" height="58" rx="2" fill="#fff" opacity=".28"/><rect x="16" y="58" width="28" height="36" rx="3" fill="#fff"/><path d="M27 64h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#203BAE"/><path d="M20 78h20M22 84h16M24 89h12" stroke="#203BAE" stroke-width="2"/></g></svg><svg viewBox="0 0 60 120"><g transform="translate(0 0) scale(1)"><path d="M14 44Q14 36 22 34V22H38V34Q46 36 46 44V108Q46 114 40 114H20Q14 114 14 108Z" fill="#3f5a1c"/><rect x="20" y="10" width="20" height="13" rx="2.5" fill="#203BAE"/><rect x="18" y="46" width="4" height="58" rx="2" fill="#fff" opacity=".28"/><rect x="16" y="58" width="28" height="36" rx="3" fill="#fff"/><path d="M27 64h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#203BAE"/><path d="M20 78h20M22 84h16M24 89h12" stroke="#203BAE" stroke-width="2"/></g></svg></div>
+    <svg class="ekg" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 30H1000"/><path d="M0 30H180L196 30L206 8L218 44L228 22L236 30H520L536 30L546 6L558 44L568 20L576 30H1000"/></svg>
+  </div>
+</section>
+
+<section class="band" id="eredet">
+  <div class="wrap">
+    <h2>Öt ország Angusa egy pultban</h2>
+    <p class="lead">Ugyanaz a fajta, más legelő, más takarmány, más íz. Kóstold végig, és megtalálod a kedvencedet.</p>
+    <div class="orig" id="orig"></div>
+  </div>
+</section>
+
+<section class="band" id="webshop" style="background:var(--tint)">
+  <div class="wrap">
+    <div class="shophd">
+      <h2>A kínálatunk</h2>
+      <p class="sample">Előzetes kínálat, a nyitásig még változhat. Rendelni a nyitástól lehet.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Keresés: ribeye, kolbász, prosciutto…" aria-label="Keresés a termékek között">
+      <select id="sort" aria-label="Rendezés"><option value="rec">Ajánlott sorrend</option></select>
+    </div>
+    <div class="chips" id="ochips" style="margin-top:12px"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+
+<section class="band" id="rolunk">
+  <div class="wrap">
+    <div class="fam"><img src="img/logo-blue.png" alt="DR.BUTCHER logó"><div style="flex:1 1 360px"><h2>A DR.BBQ új gyermeke</h2><p class="lead">A DR.BBQ-nál évek óta a jó hús körül forog minden. A DR.BUTCHER-ben azt tesszük a pultba, amit mi magunk is a grillre tennénk: válogatott Angus marhát a világ öt tájáról, saját receptes magyaros füstölt árut és az olasz hentesmesterség klasszikusait.</p></div></div>
+    <div class="pillars">
+      <div><b>Angus marha</b>Amerikai, ausztrál, ír, olasz és brazil vágások, steaktől a BBQ-brisketig.</div>
+      <div><b>Házi magyaros</b>Füstölt kolbászok, szalámi, szarvaskolbász, krémek, pástétomok és felvágottak.</div>
+      <div><b>Olasz érlelt</b>Prosciutto, bresaola, mortadella, coppa és olasz szalámik.</div>
+      <div><b>Saját szószok</b>DR.BUTCHER BBQ, chipotle, steak, mézes-mustáros és chimichurri.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="brush up" aria-hidden="true"></div>
+<footer class="band blue" id="kapcsolat">
+  <div class="wrap cols">
+    <img src="img/logo-white.png" alt="DR.BUTCHER logó">
+    <div><h3>Hamarosan nyitunk</h3><p>A címet, a nyitvatartást és a rendelés módját itt tesszük közzé.</p></div>
+    <div><h3>Addig is</h3><p><a href="https://drbbqrendeles.hu/" style="color:#fff">DR.BBQ</a></p><p><a href="https://drmarket.hu/" style="color:#fff">DR.MARKET</a></p></div>
+  </div>
+  <details class="wrap credits"><summary>Képek forrása: a banner és a Friss vágás termékek fotói saját felvételek; a többi illusztráció a Wikimedia Commonsról</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Fresh_Bio_Range_Land_Filet_Beef_(164927627).jpeg">Fresh Bio Range Land Filet Beef (164927627).jpeg</a>, Markus Spiske Freeforcommercialuse Net, CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Bresaola_Ascona.jpeg">Bresaola Ascona.jpeg</a>, Adrian Michael, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Brisket_topped_with_fat_-_Decmeber_2023_-_Sarah_Stierch.jpg">Brisket topped with fat - Decmeber 2023 - Sarah Stierch.jpg</a>, Missvain, CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Chuck_steaks.jpg">Chuck steaks.jpg</a>, pete, CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Coppa_di_Parma.jpg">Coppa di Parma.jpg</a>, Thomon, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Bistecca_alla_fiorentina.jpg">Bistecca alla fiorentina.jpg</a>, Microsoikos at Italian Wikipedia, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Guanciale_artigianale.jpg">Guanciale artigianale.jpg</a>, Jill and Jamie, CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Gyulai_kolb%C3%A1sz.jpg">Gyulai kolbász.jpg</a>, jeffreyw, CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Mortadella_Bologna_IGP.jpg">Mortadella Bologna IGP.jpg</a>, Stefano Brush Parisi, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Senf-Variationen.jpg">Senf-Variationen.jpg</a>, Rainer Zenz, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:2020_Pasztety_domowe.jpg">2020 Pasztety domowe.jpg</a>, Jacek Halicki, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Picanha.jpg">Picanha.jpg</a>, "Alexandre M. Plácido", Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Prosciutto_di_Parma,_Tagliere,_Italia.jpg">Prosciutto di Parma, Tagliere, Italia.jpg</a>, Luca Dea, CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Raw_Texas_Roadhouse_ribeye_steaks.jpg">Raw Texas Roadhouse ribeye steaks.jpg</a>, Oleg Yunakov, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Roast_topside_of_beef.jpg">Roast topside of beef.jpg</a>, Acabashi, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Salame_ticinese.jpg">Salame ticinese.jpg</a>, Zacharie Grossen, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Prosciutto_di_parma.jpg">Prosciutto di parma.jpg</a>, ItalianEpicure.com, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Hungarian_ham_and_salami.jpg">Hungarian ham and salami.jpg</a>, Krista, CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Szegedi_A_Hungarian_salami.jpg">Szegedi A Hungarian salami.jpg</a>, Kent Wang, CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Baleron.JPG">Baleron.JPG</a>, Ludmiła Pilecka, CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:T-bone-raw-MCB.jpg">T-bone-raw-MCB.jpg</a>, MCB at English Wikipedia, CC BY-SA 2.5</li><li><a href="https://commons.wikimedia.org/wiki/File:Tomahawk_steaks_on_the_grill.jpg">Tomahawk steaks on the grill.jpg</a>, StoppedTime, CC0</li><li>Marha körvonal: <a href="https://commons.wikimedia.org/wiki/File:US_Beef_cuts.svg">US Beef cuts.svg</a>, Ysangkok, Public domain</li></ul></details>
+  <p class="wrap sample" style="color:#fff;margin-top:26px">© 2026 DR.BUTCHER · A DR.BBQ családból</p>
+</footer>
+
+<div id="chop" aria-hidden="true"><div class="ct"><img src="img/logo-white.png" alt=""></div><div class="cb2"><img src="img/logo-white.png" alt=""></div><div class="seam"></div>
+<div class="kw"><svg class="cleaver" viewBox="0 0 300 160"><defs><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".55" stop-color="#ccd2dc"/><stop offset="1" stop-color="#8e97a8"/></linearGradient></defs>
+<use href="#clv" width="300" height="160"/>
+
+
+</svg></div></div>
+<div id="mc" aria-hidden="true"><svg viewBox="0 0 60 34"><defs><linearGradient id="stl3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".55" stop-color="#ccd2dc"/><stop offset="1" stop-color="#8e97a8"/></linearGradient></defs><use href="#clv" width="60" height="32"/></svg></div>
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Kosár" aria-hidden="true">
+  <div class="ch"><h2 id="ctitle">A deszkádon</h2><button class="x" id="close" aria-label="Kosár bezárása">×</button><div class="mrail" id="mrail"></div></div>
+  <div class="cbody" id="cbody"></div>
+  <div class="cf" id="cfoot"></div>
+</aside>
+
+<script>
+{
+const B='#203BAE';
+const FAT='#f2ddcc',BONE='#efe7da';
+const DF='fill="#fff" fill-opacity=".12"';
+const STEAK=`<path d="M16 46C12 26 34 12 58 14C88 10 108 26 104 46C100 66 82 76 58 74C32 76 18 64 16 46Z" ${DF}/><path d="M26 46C24 31 40 22 58 23C79 20 95 31 94 46C93 60 78 66 58 65C39 66 28 59 26 46Z"/><path d="M50 40c4-5 13-4 15 1c2 5-6 8-11 6c-4-1-6-4-4-7z" fill="#fff" fill-opacity=".55"/><path d="M34 34l8 4 5-1M58 28l4 5 9 1M31 50l7-2 4 4M63 57l6-3 8 3M80 39l6 5" stroke-width="1.4" opacity=".8"/>`;
+const ILL={
+steak:()=>STEAK,
+bone:()=>`<path d="M84 39H106c2-6 11-5 11 1c0 3-3 5-5 5c2 0 5 2 5 5c0 6-9 7-11 1H84" ${DF}/><g transform="translate(-6 0)">${STEAK}</g>`,
+roast:()=>`<path d="M14 40L60 29L106 40V64L60 76L14 64Z" ${DF}/><path d="M14 40L60 51L106 40M60 51V76"/><path d="M28 39l12-3M50 35l14-2M70 37l12 3" stroke-width="1.3" opacity=".75"/><path d="M36 35l1 36M84 35l-1 36" stroke-dasharray="3 4" stroke-width="1.6"/>`,
+mince:()=>`<path d="M8 64H112L105 77H15Z"/><path d="M18 64C22 40 44 28 60 28C80 28 98 42 102 64" ${DF}/><path d="M28 56q5-4 10 0t10 0t10 0t10 0t10 0t10 0M36 46q5-4 10 0t10 0t10 0t10 0t10 0M48 37q5-4 10 0t10 0t10 0" stroke-width="1.4" opacity=".8"/>`,
+sausage:()=>`<path d="M20 66C12 12 108 12 100 66q-7 6-14 0C90 30 30 30 34 66q-7 6-14 0Z" ${DF}/><path d="M32 46C38 30 82 30 88 46" stroke-width="1.3" opacity=".6"/><path d="M27 72l-4 9M93 72l4 9M50 22l2 9M70 22l-2 9" stroke-width="1.6"/>`,
+salami:()=>`<path d="M5 46c4 0 6 2 8 4" stroke-width="1.6"/><rect x="12" y="32" width="80" height="32" rx="16" ${DF}/><path d="M30 33v30M48 32v32M66 32v32M14 44h76M14 54h76" stroke-width="1" opacity=".55"/><circle cx="100" cy="68" r="14" fill="#203BAE"/><g fill="#fff" stroke="none"><circle cx="95" cy="64" r="2"/><circle cx="104" cy="66" r="1.6"/><circle cx="99" cy="73" r="2"/><circle cx="106" cy="74" r="1.3"/><circle cx="93" cy="71" r="1.2"/></g>`,
+ham:()=>`<path d="M16 42C16 22 42 15 66 22L102 34C112 38 113 48 105 53L70 67C46 77 16 63 16 42Z" ${DF}/><ellipse cx="32" cy="45" rx="15" ry="19"/><ellipse cx="32" cy="45" rx="10" ry="13" stroke-width="1.3" opacity=".7"/><path d="M102 38h12a4 4 0 0 1 0 10h-12"/><path d="M60 26c18 4 32 10 40 16" stroke-width="1.2" opacity=".55"/>`,
+slices:()=>`<circle cx="36" cy="50" r="22" fill="#203BAE"/><circle cx="36" cy="50" r="22" ${DF}/><circle cx="84" cy="50" r="22" fill="#203BAE"/><circle cx="84" cy="50" r="22" ${DF}/><circle cx="60" cy="44" r="23" fill="#203BAE"/><circle cx="60" cy="44" r="23" ${DF}/><circle cx="60" cy="44" r="17" stroke-width="1.2" opacity=".6"/><g fill="#fff" stroke="none" opacity=".85"><rect x="52" y="38" width="4" height="4"/><rect x="64" y="48" width="3" height="3"/><rect x="58" y="52" width="4" height="3"/><rect x="68" y="36" width="3" height="4"/></g>`,
+bottle:()=>`<path d="M44 44Q44 36 52 34V22H68V34Q76 36 76 44V80Q76 84 70 84H50Q44 84 44 80Z" ${DF}/><rect x="50" y="12" width="20" height="10" rx="2"/><rect x="48" y="52" width="24" height="20" rx="2"/>`,
+jar:()=>`<rect x="36" y="27" width="48" height="50" rx="9" ${DF}/><rect x="33" y="17" width="54" height="11" rx="3" fill="#fff" fill-opacity=".35"/><rect x="42" y="44" width="36" height="20" rx="2"/><path d="M47 51h26M47 57h16" stroke-width="1.4"/><path d="M41 33v30" stroke-width="1.4" opacity=".6"/>`
+};
+const G=(inner,f)=>`<g ${f?'filter="url(#chalk-s)" ':''}fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
+const svgI=(p,plain)=>`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="82" rx="40" ry="4" fill="#fff" opacity=".08"/>${G(ILL[p.i](),!plain)}</svg>`;
+const FL={
+us:()=>{let s='<rect width="24" height="16" fill="#fff"/>';for(let i=0;i<7;i++)s+=`<rect y="${i*16/6.5}" width="24" height="${16/13}" fill="#b22234"/>`;return s+'<rect width="10" height="8.6" fill="#3c3b6e"/>'},
+au:()=>'<rect width="24" height="16" fill="#012169"/><path d="M0 0L12 8M12 0L0 8" stroke="#fff" stroke-width="1.6"/><path d="M6 0V8M0 4H12" stroke="#fff" stroke-width="2.4"/><path d="M6 0V8M0 4H12" stroke="#c8102e" stroke-width="1.2"/><g fill="#fff"><circle cx="6" cy="12" r="1.3"/><circle cx="18" cy="4" r=".9"/><circle cx="20" cy="9" r=".9"/><circle cx="16" cy="10" r=".9"/><circle cx="18" cy="13.5" r=".9"/></g>',
+ie:()=>'<rect width="8" height="16" fill="#169b62"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ff883e"/>',
+it:()=>'<rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ce2b37"/>',
+br:()=>'<rect width="24" height="16" fill="#009c3b"/><path d="M12 2L22 8L12 14L2 8Z" fill="#ffdf00"/><circle cx="12" cy="8" r="3.6" fill="#002776"/>',
+hu:()=>'<rect width="24" height="5.34" fill="#cd2a3e"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.66" width="24" height="5.34" fill="#436f4d"/>'
+};
+const flag=o=>o&&FL[o]?`<svg class="flag" viewBox="0 0 24 16" aria-hidden="true">${FL[o]()}</svg>`:'';
+const ON={us:'Amerikai',au:'Ausztrál',ie:'Ír',it:'Olasz',br:'Brazil',hu:'Magyar'};
+const ORIG=[
+['us','USA','Gabonán befejezett hizlalás, gazdag márványozottság, vajas, édeskés íz. A klasszikus steakhouse-élmény.'],
+['au','Ausztrália','Hosszú, kb. 100–150 napos gabonás hizlalás. Egyenletes márványozottság, megbízható, puha steak.'],
+['ie','Írország','Szinte egész évben legelőn, fűvel nevelve. Tisztább, intenzívebb marhaíz, sárgás, aromás faggyú.'],
+['it','Olaszország','Scottona: fiatal üsző, finom rost, kevés faggyú. A bistecca alla fiorentina hazája.'],
+['br','Brazília','Pampákon, fűvel nevelt marha. A picanha, vagyis a fartőfedő a churrasco sztárja.']
+];
+const CUTS=[
+['tarja','Nyak','chuck, tarja',['path1341'],[150,82,30,-90]],
+['rostelyos','Rostélyos','ribeye',['path1345'],[250,86,22,-90]],
+['hatszin','Hátszín','striploin',['path1339'],[334,100,15,0]],
+['belszin','Bélszín','tenderloin',['rect5718','path2246'],[386,50,11,-6]],
+['farto','Vastag fartő','rump, picanha',['path3121','path1347'],[402,118,16,0]],
+['comb','Comb','round',['path1349'],[452,92,26,-90]],
+['szegy','Szegy','brisket',['path1369'],[160,160,17,0]],
+['oldalas','Lágyék','flank, plate',['path1343','path1371'],[284,158,18,0]],
+['labszar','Lábszár','shank',['path3995','path3120'],[0,0,0,0]]
+];
+const RG={"path1341": "m 104.2021,9.2030768 c 5.93291,1.3380172 90.08471,23.6906792 92.74106,24.5513042 2.65637,0.860644 6.90804,101.077079 7.01901,101.714619 0.26836,1.54185 -87.24353,4.13799 -86.06994,4.85589 0,0 -19.623051,-132.45983 -13.69013,-131.1218132 z", "path1345": "m 202.9082,135.37371 c 0.19437,-27.21081 -7.15818,-100.424632 -6.28016,-99.380419 0.73355,0.872425 100.51264,-1.075663 101.25003,0.05849 20.19189,31.056108 3.85649,99.513319 3.89362,99.848319 1.27918,11.54132 -98.87359,0.88664 -98.86349,-0.52639 z", "path1339": "m 301.25083,136.0026 c -0.96914,3.87514 49.46528,3.19257 63.16444,5.87823 2.41439,0.47333 14.14166,-40.5151 5.51808,-67.455804 -0.98809,-3.086891 -42.15047,1.835189 -54.86478,-0.891975 -3.50954,-0.752779 51.52042,-13.077183 51.56272,-13.478151 1.32666,-12.576859 -6.75606,-21.26651 -7.22674,-26.3939 -0.34051,-3.709254 -63.00813,6.28315 -63.9814,2.830253 -1.03371,-3.667405 24.15848,26.215727 5.82768,99.511347 z", "rect5718": ["309.46063", "41.193497", "128.90013", "44.137012"], "path2246": "m 359.24785,32.521336 52.29756,-6.643839 7.89337,20.984227 c 0,0 -8.26523,6.546364 -52.4826,12.69232 -1.02762,0.142839 -0.44392,-12.69232 -7.70833,-27.032708 z", "path3121": "m 424.10876,67.347998 5.77071,25.457842 c -5.54923,-5.731595 -30.36785,-3.583853 -57.35549,-3.222953 -1.16015,0.01574 -2.37951,-16.601149 -2.37951,-16.601149 26.80574,-1.366735 37.53069,-7.561028 53.96429,-5.63374 z", "path1347": "m 364.94455,141.8136 c -2.56643,-0.495 9.87956,-53.835939 6.06554,-53.487652 -8.17654,0.746674 56.97448,-3.03353 58.56188,0.159675 2.66199,5.354869 4.51117,46.363657 -2.97938,76.558487 -0.39483,1.59157 -35.76531,-18.23823 -61.64804,-23.23051 z", "path1349": "m 411.56997,26.565163 c 0,0 68.79185,-9.736486 69.41238,-7.967801 30.2112,86.109088 -7.15344,148.798708 -6.80558,147.840568 0.34786,-0.95811 -47.91554,1.19608 -47.75294,-0.54325 0.15269,-1.63319 11.11676,-81.836021 -14.85386,-139.329517 z", "path1369": "m 204.11792,136.02452 c 0,0 -1.40406,51.28709 -3.29672,51.40332 -54.86144,3.36901 -53.65466,-3.17392 -52.74367,-2.69707 0.91099,0.47686 -36.31982,-44.12953 -34.55212,-44.21188 30.25831,-1.40959 37.89118,-4.24563 90.59251,-4.49437 z", "path1343": "m 203.15871,135.48098 c 19.27114,0.0419 99.71801,0.86476 99.3945,1.85601 -5.40601,16.56444 -1.13626,40.77008 -1.39451,40.78257 -12.53953,0.60647 -98.86906,9.09021 -99.98436,9.4396 -1.48212,0.46431 1.11343,-33.07639 1.98437,-52.07818 z", "path1371": "m 301.43644,136.12705 c 0,0 -6.53062,34.67665 2.29048,42.35899 8.82107,7.68237 113.6363,-17.92547 113.6363,-17.92547 0,0 -26.1593,-22.62278 -115.92678,-24.43352 z", "path3995": "m 164.42755,186.7123 35.51532,-0.0683 c -1.96321,23.20158 -7.68217,33.76001 -14.636,32.70525 -8.54956,0.73316 -15.90445,-14.7975 -20.87932,-32.63693 z", "path3120": "m 422.51784,165.77349 50.70197,-1.22134 c 2.7096,25.50766 2.24758,36.64262 -8.21088,36.16439 -20.8157,0.15664 -28.7547,-15.95055 -42.49109,-34.94305 z"};
+const P=[
+// Angus
+{n:'USDA Ribeye steak',d:'Gabonán befejezett amerikai Angus, gazdag márványozottság.',k:'angus',o:'us',cut:'rostelyos',u:'kb. 300 g',p:0,i:'steak',c:'#b3263a'},
+{n:'Tomahawk steak',d:'Hosszú csontos rostélyos, grillre és bemutatónak.',k:'angus',o:'us',cut:'rostelyos',u:'kb. 1,1 kg',p:0,i:'bone',c:'#a8233a'},
+{n:'New York strip',d:'Amerikai hátszín, feszes rost, erős marhaíz.',k:'angus',o:'us',cut:'hatszin',u:'kb. 300 g',p:0,i:'steak',c:'#b52d3c'},
+{n:'Egész brisket BBQ-hoz',d:'A DR.BBQ kedvence: 12 órás füstöléshez, faggyúréteggel.',k:'angus',o:'us',cut:'szegy',u:'kb. 4 kg',p:0,i:'roast',c:'#a9283a'},
+{n:'Chuck roll steak',d:'Tarjából vágott, ízes, zsírosabb steak. Ár-érték bajnok.',k:'angus',o:'us',cut:'tarja',u:'kb. 400 g',p:0,i:'steak',c:'#ad2f3d'},
+{n:'Ausztrál Ribeye MB2+',d:'Hosszan gabonázott, egyenletesen márványozott rostélyos.',k:'angus',o:'au',cut:'rostelyos',u:'kb. 300 g',p:0,i:'steak',c:'#b9293f'},
+{n:'Ausztrál bélszín steak',d:'A legpuhább vágás, vajpuha textúra.',k:'angus',o:'au',cut:'belszin',u:'kb. 250 g',p:0,i:'steak',c:'#c0323f'},
+{n:'T-bone steak',d:'Hátszín és bélszín egy csonton.',k:'angus',o:'au',cut:'hatszin',u:'kb. 600 g',p:0,i:'bone',c:'#b3263a'},
+{n:'Ír hátszín steak',d:'Fűvel nevelt ír Angus, tiszta, intenzív íz.',k:'angus',o:'ie',cut:'hatszin',u:'kb. 300 g',p:0,i:'steak',c:'#a52437'},
+{n:'Ír Ribeye',d:'Legelőn nevelt marha, aromás, sárgás faggyú.',k:'angus',o:'ie',cut:'rostelyos',u:'kb. 300 g',p:0,i:'steak',c:'#ab2a3b'},
+{n:'Comb roast beefnek',d:'Egyben sütve, vékonyra szeletelve hidegtálra.',k:'angus',o:'ie',cut:'comb',u:'kb. 1 kg',p:0,i:'roast',c:'#b0303f'},
+{n:'Darált Angus burgerhúsnak',d:'80/20 arány, frissen darálva a pultban.',k:'angus',o:'ie',cut:'tarja',u:'500 g',p:0,i:'mince',c:'#c4394a'},
+{n:'Fiorentina (Scottona)',d:'Vastag, csontos hátszín, ahogy Toszkánában sütik.',k:'angus',o:'it',cut:'hatszin',u:'kb. 1 kg',p:0,i:'bone',c:'#c03442'},
+{n:'Bélszín carpacciónak',d:'Scottona bélszín, tisztítva, fagyasztva szeletelhető.',k:'angus',o:'it',cut:'belszin',u:'kb. 200 g',p:0,i:'roast',c:'#c4394a'},
+{n:'Ossobuco',d:'Csontos lábszár szelet velővel, lassú főzéshez.',k:'angus',o:'it',cut:'labszar',u:'kb. 800 g',p:0,i:'bone',c:'#a8323f'},
+{n:'Picanha',d:'Fartőfedő vastag faggyúsapkával, churrasco nyársra.',k:'angus',o:'br',cut:'farto',u:'kb. 1,2 kg',p:0,i:'roast',c:'#b52b3c'},
+{n:'Fraldinha (flank)',d:'Lágyékból, laza rostú, pácolva és gyorsan sütve tökéletes.',k:'angus',o:'br',cut:'oldalas',u:'kb. 600 g',p:0,i:'steak',c:'#a4283a'},
+// Házi magyaros
+{n:'Házi füstölt kolbász, csemege',d:'Saját recept, bükkfán füstölve.',k:'hazi',o:'hu',u:'1 pár, kb. 400 g',p:0,i:'sausage',c:'#8a3b25'},
+{n:'Házi füstölt kolbász, csípős',d:'Ugyanaz a recept, erős paprikával.',k:'hazi',o:'hu',u:'1 pár, kb. 400 g',p:0,i:'sausage',c:'#9a2f1f'},
+{n:'Füstölt szarvaskolbász',d:'Vadhús sertésszalonnával, enyhén füstölve.',k:'hazi',o:'hu',u:'1 pár, kb. 350 g',p:0,i:'sausage',c:'#5e2a1e'},
+{n:'Füstölt szalámi',d:'Hosszan érlelt, füstölt házi szalámi.',k:'hazi',o:'hu',u:'kb. 500 g',p:0,i:'salami',c:'#7a3a24'},
+{n:'Füstölt tarja',d:'Egyben füstölt sertéstarja, szeletelve is kérhető.',k:'hazi',o:'hu',u:'kb. 500 g',p:0,i:'roast',c:'#9a3a2a'},
+{n:'Parasztsonka, szeletelt',d:'Házi füstölt sonka vékonyra szeletelve.',k:'hazi',o:'hu',u:'150 g',p:0,i:'slices',c:'#c0505a'},
+{n:'Mangalica pástétom',d:'Selymes mangalica májpástétom.',k:'hazi',o:'hu',u:'180 g',p:0,i:'jar',c:'#c9a07a'},
+{n:'Kacsapástétom',d:'Kacsamájjal és egy csepp tokajival.',k:'hazi',o:'hu',u:'180 g',p:0,i:'jar',c:'#b88a63'},
+{n:'Tepertőkrém',d:'Ropogós tepertőből, házi kenyérre.',k:'hazi',o:'hu',u:'200 g',p:0,i:'jar',c:'#d9b07e'},
+{n:'Házi mustár',d:'Szemcsés, a kolbász és a sült hús mellé.',k:'hazi',o:'hu',u:'200 g',p:0,i:'jar',c:'#d6a51c'},
+// Olasz
+{n:'Prosciutto di Parma, 24 hónapos',d:'Szeletelve, papírvékonyra.',k:'olasz',o:'it',u:'100 g',p:0,i:'slices',c:'#c8495a'},
+{n:'Prosciutto di Parma, egész comb',d:'Csont nélkül, éttermeknek és nagy családoknak.',k:'olasz',o:'it',u:'kb. 7 kg',p:0,i:'ham',c:'#c8495a'},
+{n:'Prosciutto San Daniele',d:'Friuli sonka, édesebb, selymesebb.',k:'olasz',o:'it',u:'100 g',p:0,i:'slices',c:'#cf5363'},
+{n:'Bresaola della Valtellina',d:'Szárított marhacomb, rukkolával és parmezánnal.',k:'olasz',o:'it',u:'100 g',p:0,i:'slices',c:'#7d1f2b'},
+{n:'Mortadella Bologna, pisztáciás',d:'Bolognai klasszikus, vékonyra szelve.',k:'olasz',o:'it',u:'150 g',p:0,i:'slices',c:'#e7a3a8'},
+{n:'Coppa di Parma',d:'Érlelt sertéstarja, finom fűszerezés.',k:'olasz',o:'it',u:'100 g',p:0,i:'slices',c:'#b8384a'},
+{n:'Salame Milano',d:'Finomra darált, enyhe olasz szalámi.',k:'olasz',o:'it',u:'200 g',p:0,i:'salami',c:'#ece6dc'},
+{n:'Salame Napoli piccante',d:'Csípős, durvább szemcséjű nápolyi szalámi.',k:'olasz',o:'it',u:'200 g',p:0,i:'salami',c:'#e2d6c4'},
+{n:'Guanciale',d:'Érlelt sertéstoka, az igazi carbonarához.',k:'olasz',o:'it',u:'kb. 300 g',p:0,i:'roast',c:'#e0b9a0'},
+{n:"'Nduja di Spilinga",d:'Kenhető, csípős calabriai kolbászkrém.',k:'olasz',o:'it',u:'180 g',p:0,i:'jar',c:'#c2321f'},
+// DR.BUTCHER szószok
+{n:'DR.BUTCHER Klasszikus BBQ szósz',d:'Füstös, édes-savanykás. Brisketre, oldalasra, pulled porkra.',k:'szosz',o:'hu',u:'250 ml',p:0,i:'bottle',c:'#5a1d12'},
+{n:'DR.BUTCHER Csípős Chipotle BBQ',d:'Füstölt chipotle paprikával. Burgerre, csirkeszárnyra.',k:'szosz',o:'hu',u:'250 ml',p:0,i:'bottle',c:'#8b2a10'},
+{n:'DR.BUTCHER Borsos steak szósz',d:'Tört bors, fokhagyma, egy csepp konyak. A ribeye legjobb barátja.',k:'szosz',o:'hu',u:'200 ml',p:0,i:'bottle',c:'#4a3020'},
+{n:'DR.BUTCHER Mézes-mustáros',d:'Házi mustár és akácméz. Kolbászhoz, sült tarjához.',k:'szosz',o:'hu',u:'200 ml',p:0,i:'bottle',c:'#c4931c'},
+{n:'DR.BUTCHER Chimichurri',d:'Petrezselyem, oregánó, fokhagyma, olívaolaj. Picanhára.',k:'szosz',o:'hu',u:'180 ml',p:0,i:'bottle',c:'#3f5a1c'},
+{n:'DR.BUTCHER Szószválogatás',d:'Mind az öt szósz díszdobozban. Ajándéknak is.',k:'szosz',o:'hu',u:'5 × 200 ml',p:0,i:'bottle',c:'#5a1d12',box:1},
+// Friss vágás (saját fotók)
+{n:'Rib-Eye steak',d:'Gazdagon márványozott rostélyos, saját vágásban. Grillre, serpenyőbe.',k:'friss',cut:'rostelyos',u:'kb. 300 g',p:0,i:'steak',c:'#b3263a',ph:'own-ribeye',own:1},
+{n:'Hátszín steak',d:'Feszes rostú, intenzív ízű hátszín, vastagra vágva.',k:'friss',cut:'hatszin',u:'kb. 300 g',p:0,i:'steak',c:'#b52d3c',ph:'own-hatszin',own:1},
+{n:'Fehérpecsenye',d:'Sovány combrész egyben, vagy medalionnak kötözve. Sütni, párolni, roast beefnek.',k:'friss',cut:'comb',u:'kb. 1 kg',p:0,i:'roast',c:'#b0303f',ph:'own-feherpecsenye',own:1},
+{n:'Hamburgerhús pogácsa',d:'Frissen darált marhából formázva, sütőpapírral rétegezve.',k:'friss',cut:'tarja',u:'4 × 180 g',p:0,i:'mince',c:'#c4394a',ph:'own-burger',own:1}
+];
+const PH={"USDA Ribeye steak": "chuck", "Tomahawk steak": "tomahawk", "New York strip": "ribeye", "Egész brisket BBQ-hoz": "brisket", "Ausztrál Ribeye MB2+": "chuck", "Ausztrál bélszín steak": "belszin", "T-bone steak": "tbone", "Ír hátszín steak": "tbone", "Ír Ribeye": "chuck", "Comb roast beefnek": "roast", "Fiorentina (Scottona)": "fiorentina", "Bélszín carpacciónak": "belszin", "Picanha": "picanha", "Házi füstölt kolbász, csemege": "kolbasz", "Házi füstölt kolbász, csípős": "kolbasz", "Füstölt szalámi": "szalami", "Füstölt tarja": "tarja", "Parasztsonka, szeletelt": "sonka", "Mangalica pástétom": "pastetom", "Kacsapástétom": "pastetom", "Házi mustár": "mustar", "Prosciutto di Parma, 24 hónapos": "prosc", "Prosciutto San Daniele": "sandaniele", "Bresaola della Valtellina": "bresaola", "Mortadella Bologna, pisztáciás": "mortadella", "Coppa di Parma": "coppa", "Salame Milano": "salame", "Salame Napoli piccante": "salame", "Guanciale": "guanciale", "Chuck roll steak": "ribeye"};
+P.forEach((p,i)=>{p.id='p'+i;p.ph=p.ph||PH[p.n]||''});
+const BOT=(c,x=0,sc=1)=>`<g transform="translate(${x} 0) scale(${sc})"><path d="M14 44Q14 36 22 34V22H38V34Q46 36 46 44V108Q46 114 40 114H20Q14 114 14 108Z" fill="${c}"/><rect x="20" y="10" width="20" height="13" rx="2.5" fill="#203BAE"/><rect x="18" y="46" width="4" height="58" rx="2" fill="#fff" opacity=".28"/><rect x="16" y="58" width="28" height="36" rx="3" fill="#fff"/><path d="M27 64h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#203BAE"/><path d="M20 78h20M22 84h16M24 89h12" stroke="#203BAE" stroke-width="2"/></g>`;
+const sauce=p=>`<svg viewBox="0 0 ${p.box?150:60} 120" class="sb" aria-hidden="true">${p.box?['#5a1d12','#8b2a10','#4a3020','#c4931c','#3f5a1c'].map((c,i)=>BOT(c,i*22,.8)).join(''):BOT(p.c)}</svg>`;
+const pic=(p,cls)=>p.k==='szosz'?sauce(p):p.ph?`<img src="img/p/${p.ph}.jpg" alt="${esc(p.n)}" loading="lazy">`:svgI(p);
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const CATS=[['all','Minden termék'],['friss','Friss vágás'],['angus','Angus marha'],['hazi','Házi magyaros'],['olasz','Olasz érlelt'],['szosz','DR.BUTCHER szószok']];
+const ft=n=>n.toLocaleString('hu-HU')+' Ft';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const st={k:'all',o:null,cut:null,q:'',sort:'rec'};
+let cart={},last=null;
+try{const s=JSON.parse(localStorage.getItem('drb-cart')||'{}');cart=s.cart||{};last=s.last||null}catch(e){}
+const save=()=>{try{localStorage.setItem('drb-cart',JSON.stringify({cart,last}))}catch(e){}};
+
+/* rough stamp edges */
+const rough=(el,seed,col)=>{let s=seed,d='M0 0H1200V';const r=()=>(s=s*16807%2147483647)/2147483647;d+=(4+r()*8).toFixed(1);for(let x=1200;x>=0;x-=10)d+=`L${x} ${(3+r()*13).toFixed(1)}`;el.innerHTML=`<path d="${d}V0Z" fill="${col}"/>`};
+
+
+/* cow chart */
+const cent=pts=>{const a=pts.split(' ').map(q=>q.split(',').map(Number));return[a.reduce((s,q)=>s+q[0],0)/a.length,a.reduce((s,q)=>s+q[1],0)/a.length]};
+const cnt=c=>P.filter(p=>p.cut===c).length;
+const COW='m 60.40604,0.00420474 c -1.68356,0.09256 -3.29461,0.36523 -4.81249,0.78119 C 51.4763,1.9136647 48.61462,6.2819847 44.78109,11.159535 c -5.95281,7.574 -21.07254,2.52152 -22.74992,9.24924 -2.28263,9.15539 6.0001,10.80411 7.21873,11.24907 0.03584,0.01569 0.1014,0.04904 0.125,0.0625 4e-5,0.0029 1.2e-4,0.02765 0,0.03124 -6.16202,17.52388 -9.65517,13.66549 -25.68741,28.31017 C 0.55501,62.923125 0,76.185415 0,76.185425 c 5.92061,4.58719 4.90752,3.20858 13.5312,4.31214 4.87038,0.62326 4.9,2.52856 12.06246,3.90593 3.075,0.59134 8.27489,-0.722 11.03121,-0.24998 8.20975,1.40594 10.6963,4.64927 23.90617,6.40573 5.38,0.71538 7.13883,-2.18008 18.06243,-2.21857 6.44679,-0.02273 7.50711,4.1253 10.96872,7.81185 2.49528,2.65747 19.61344,42.014565 21.56243,45.839965 2.53636,4.97837 3.37442,7.72341 2.93748,9.6867 -0.49713,2.23393 0.19291,3.6755 3.78124,7.71812 2.42335,2.73016 21.51369,24.39991 26.2499,28.18517 1.87913,1.50189 6.84229,3.64522 7.46873,3.99967 0.007,-6e-5 0.0298,10e-6 0.0312,0 1e-4,0.003 2.1e-4,0.0276 0,0.0312 0.0287,0.11776 3.95803,26.55812 12.81245,37.0282 -3.8e-4,0.004 6e-5,0.0284 0,0.0312 0.003,0 0.0276,2.7e-4 0.0312,0 -5.8e-4,0.003 1.5e-4,0.0285 0,0.0312 0.012,0.0194 0.0466,0.0677 0.0625,0.0937 1.10616,2.18196 1.07449,14.87465 0.9375,26.21659 -0.0739,5.89099 -11.14728,26.80994 -12.40621,29.49757 -3.33504,7.12044 -2.30917,10.05007 3.96874,11.18658 3.69057,0.66805 4.44804,0.67883 4.71873,0.78118 0.001,0 0.024,8e-5 0.0312,0 -3.7e-4,0.004 7e-5,0.0284 0,0.0312 0.003,8e-5 0.0276,2.2e-4 0.0312,0 10e-4,1e-5 0.0239,9e-5 0.0312,0 7e-5,0.007 2.9e-4,0.0296 0,0.0312 l 0,4.37464 c 19.19639,0.46756 28.89349,-0.77748 31.37489,-10.53038 0.64141,-2.52101 3.56195,-2.50792 4.09374,-2.62479 0.001,-5e-5 0.0239,-10e-5 0.0312,0 5e-5,-0.007 1.8e-4,-0.0295 0,-0.0312 0.33651,-9.43807 -4.37837,-16.90968 -3.74999,-48.80847 0.10422,-5.29038 12.04265,-48.8389 17.34369,-49.65216 1.51626,-0.23257 49.92841,-5.85905 61.34354,-2.09357 3.9089,1.28946 35.21923,12.15451 37.71861,14.28007 0.0179,0.0163 0.0482,0.0473 0.0625,0.0625 2.46244,2.6086 5.46315,2.44666 11.24996,-0.5937 2.6226,-1.37784 81.08752,-31.72359 83.12471,-31.74738 0.007,-4e-5 0.0297,5e-5 0.0312,0 7.82547,26.36015 5.32958,16.87343 20.68743,36.09077 -1.7e-4,0.002 -4e-5,0.0242 0,0.0312 0.004,0.009 0.023,0.0453 0.0312,0.0625 0.61584,2.45983 -0.38212,44.66743 -6.68748,56.08912 -1.32466,2.39956 -11.84765,17.12132 -7.12497,17.18608 18.32949,0.25147 23.15973,-0.52204 27.6874,-6.37447 l 5.31248,-7.2494 c 0.46257,-17.95764 -2.99642,-34.65347 1.37501,-50.4021 1.49278,-5.37795 2.09096,-7.67205 2.68748,-8.40555 0.0353,-0.0417 0.0843,-0.0885 0.125,-0.12499 0.007,-0.006 0.0244,-0.0263 0.0312,-0.0312 0.0102,-0.006 0.0513,-0.0257 0.0625,-0.0312 0.0226,-0.0105 0.0462,-0.0232 0.0625,-0.0312 0.003,-0.004 0.0285,-0.0284 0.0312,-0.0312 0.003,1e-5 0.0276,-1.1e-4 0.0312,0 0.005,2e-5 0.025,-3.2e-4 0.0312,0 0.002,-7e-5 0.0297,2.4e-4 0.0312,0 0.006,1.7e-4 0.0281,2.8e-4 0.0312,0 0.0128,-7.1e-4 0.0495,-1e-4 0.0625,0 0.007,2.6e-4 0.0189,2.2e-4 0.0312,0 0.005,2e-5 0.0279,-3.3e-4 0.0312,0 0.005,-1.1e-4 0.0251,2.5e-4 0.0312,0 0.002,1.2e-4 0.0295,-3.2e-4 0.0312,0 0.3459,0.0705 0.76571,0.37441 1.375,0.74994 3.48833,2.15011 4.64579,23.94939 6.78123,38.84054 0.74243,5.17732 -1.40132,15.30382 -1.875,16.74862 -4.18119,12.75424 -10.00913,15.87588 -11.21871,25.06044 l 7.12498,0.68744 c 8.39799,0.81685 14.72923,-0.20363 19.93743,-2.53104 6.55915,-2.93109 6.54411,-6.42305 13.24995,-23.52931 -2.4e-4,-0.003 8e-5,-0.0284 0,-0.0312 0.004,-0.003 0.0245,-0.0247 0.0312,-0.0312 0.32804,-2.12494 -4.47214,-31.3871 -4.81248,-38.34059 -0.59485,-12.15397 -0.52035,-13.03525 1.68749,-16.56113 2.03042,-3.24245 3.12492,-4.73352 1.71874,-10.46789 -6.56519,-26.77306 5.37228,-56.0005 6.78123,-58.1827 0.003,-0.003 0.028,-0.0283 0.0312,-0.0312 10e-4,0 0.0238,-7e-5 0.0312,0 -2.9e-4,-0.0111 3.9e-4,-0.0516 0,-0.0625 0.007,1e-4 0.0298,-3e-5 0.0312,0 4.5e-4,2.4e-4 0.0237,1.2e-4 0.0312,0 -6e-5,0.007 10e-6,0.0286 0,0.0312 -10e-6,0.9048 -5.53121,26.9224 -5.53123,31.4974 -1e-5,2.1289 0.48681,4.33807 1.09375,4.93709 0.003,0.003 0.0246,0.0246 0.0312,0.0312 0.0159,0.0214 0.0469,0.0679 0.0625,0.0937 0.006,0.0121 0.0233,0.0469 0.0312,0.0625 0.0141,0.0217 0.0479,0.0686 0.0625,0.0937 0.54263,1.18262 0.77808,4.94163 0.59374,10.06167 -0.18383,5.10812 -0.10122,7.93857 0.34375,8.81177 0.005,0.0105 0.0258,0.0517 0.0312,0.0625 0.0161,0.0259 0.0462,0.072 0.0625,0.0937 0.003,0.003 0.028,0.0281 0.0312,0.0312 0.002,0.002 0.0244,0.0243 0.0312,0.0312 0.002,0.001 0.0244,0.0241 0.0312,0.0312 0.007,-7e-5 0.0299,2e-5 0.0313,0 0.007,0.007 0.0279,0.0276 0.0312,0.0312 0.007,-4e-5 0.0299,0 0.0312,0 10e-4,2.7e-4 0.0285,0 0.0312,0 0.002,2.2e-4 0.0245,6e-5 0.0312,0 0.004,3e-5 0.0268,2e-4 0.0312,0 0.002,-1.5e-4 0.0246,-1.3e-4 0.0312,0 10e-4,-2e-4 0.0285,-6e-5 0.0312,0 0.0241,-0.007 0.0764,-0.0235 0.0937,-0.0312 0.0132,-0.006 0.0465,-0.0229 0.0625,-0.0312 0.33505,-0.21189 0.76,-0.81978 1.28125,-1.7811 0.40632,-0.74933 0.93302,-1.43237 1.34374,-1.7811 0.0578,-0.0476 0.15993,-0.11833 0.21875,-0.15624 0.0315,-0.0159 0.10016,-0.0495 0.125,-0.0625 0.003,-0.003 0.0284,-0.0283 0.0312,-0.0312 0.003,-2e-5 0.0279,-2.4e-4 0.0312,0 0.007,7e-5 0.0301,8e-5 0.0312,0 0.006,-6e-5 0.0286,-1e-4 0.0312,0 0.003,-1.6e-4 0.025,-5e-5 0.0312,0 0.002,2.9e-4 0.0247,1.7e-4 0.0312,0 0.0158,0.004 0.069,0.022 0.0937,0.0312 10e-4,3e-5 0.0239,9e-5 0.0312,0 6e-5,0.007 1.9e-4,0.0295 0,0.0312 0.003,0.003 0.0286,0.0285 0.0312,0.0312 0.003,-4e-5 0.0276,1.7e-4 0.0312,0 0.0162,0.0162 0.0521,0.0529 0.0625,0.0625 1.775,1.69734 8.0509,15.52257 8.65622,19.3109 0.22514,1.40871 0.48134,2.32017 0.8125,2.81227 0.0173,0.0247 0.0447,0.0711 0.0625,0.0937 0.006,0.007 0.0252,0.0242 0.0312,0.0312 0.0226,0.0254 0.0703,0.0715 0.0937,0.0937 0.003,0.003 0.0249,0.0247 0.0312,0.0312 0.007,0.007 0.0281,0.0279 0.0312,0.0312 0.003,-3e-5 0.0307,-3.3e-4 0.0312,0 -3.2e-4,0.004 8e-5,0.0284 0,0.0312 0.004,-1.1e-4 0.0284,5e-5 0.0312,0 0.007,0.007 0.0281,0.0278 0.0312,0.0312 0.0163,0.008 0.0527,0.0264 0.0625,0.0312 0.01,0.005 0.0461,0.0231 0.0625,0.0312 10e-4,-3e-5 0.0239,4e-5 0.0312,0 0.0109,0.006 0.0519,0.0258 0.0625,0.0312 0.003,-1e-5 0.0278,1.2e-4 0.0312,0 0.007,-7e-5 0.0301,-8e-5 0.0312,0 0.006,-2.9e-4 0.0258,1.2e-4 0.0312,0 0.003,2e-5 0.0304,-2.6e-4 0.0312,0 0.003,0.003 0.0247,0.0245 0.0313,0.0312 0.001,-4e-5 0.0239,4e-5 0.0312,0 0.19256,0.007 0.41312,-0.0641 0.65625,-0.15623 0.24049,-0.0911 0.45769,-0.19851 0.625,-0.34373 0.036,-0.0323 0.0864,-0.0842 0.125,-0.12499 0.006,-0.007 0.026,-0.0251 0.0312,-0.0312 0.003,-0.003 0.0246,-0.0247 0.0312,-0.0312 -2.3e-4,-0.0113 4.3e-4,-0.0517 0,-0.0625 0.003,1e-5 0.0275,-2.2e-4 0.0312,0 0.0162,-0.0231 0.0474,-0.0693 0.0625,-0.0937 0.42941,-0.72076 0.43216,-2.00101 0.0937,-4.43713 -0.26126,-1.8813 -0.38299,-3.00068 -0.28125,-3.49971 0.006,-0.005 0.0255,-0.0259 0.0312,-0.0312 -2.6e-4,-0.003 7e-5,-0.0286 0,-0.0312 0.007,-0.0152 0.0249,-0.0504 0.0312,-0.0625 -1.7e-4,-0.002 -4e-5,-0.0242 0,-0.0312 0.002,-1e-5 0.0239,-9e-5 0.0312,0 6e-5,-0.007 2e-4,-0.0295 0,-0.0312 0.007,-0.007 0.0281,-0.0284 0.0312,-0.0312 0.003,-0.004 0.0252,-0.0251 0.0312,-0.0312 0.007,-0.007 0.0283,-0.028 0.0312,-0.0312 0.007,5e-5 0.0299,-3e-5 0.0312,0 0.001,-6e-5 0.0239,-10e-5 0.0312,0 6e-5,-0.007 1.9e-4,-0.0295 0,-0.0312 0.002,-2.9e-4 0.0247,-1.4e-4 0.0312,0 0.005,-8e-5 0.0261,-1.3e-4 0.0312,0 0.003,2.3e-4 0.0248,1.2e-4 0.0312,0 0.003,0.003 0.0247,0.0248 0.0312,0.0312 0.007,-4e-5 0.0299,2e-5 0.0312,0 0.18901,0.0592 0.45671,0.23413 0.78124,0.49996 0.37161,0.30442 0.7034,0.57566 0.9375,0.68744 10e-4,-3e-5 0.024,5e-5 0.0312,0 0.011,0.006 0.0521,0.0258 0.0625,0.0312 0.003,-1e-5 0.0277,1e-4 0.0312,0 0.007,-7e-5 0.0301,-9e-5 0.0312,0 0.006,-1.9e-4 0.0259,1.6e-4 0.0312,0 0.0108,-4e-5 0.0464,2.6e-4 0.0625,0 0.0119,-0.004 0.0442,-0.0252 0.0625,-0.0312 0.008,-0.003 0.0269,0.002 0.0312,0 0.003,-0.003 0.0285,-0.0284 0.0312,-0.0312 0.0117,-0.005 0.0521,-0.026 0.0625,-0.0312 0.006,-0.006 0.0287,-0.0283 0.0312,-0.0312 -2.6e-4,-0.002 -9e-5,-0.0242 0,-0.0312 0.37978,-0.62658 0.35587,-3.05906 0.28125,-9.18674 -0.0412,-3.38053 -0.0446,-5.13403 0.125,-5.68703 -3.7e-4,-0.003 6e-5,-0.0284 0,-0.0312 0.003,-0.003 0.0276,-0.028 0.0312,-0.0312 -4e-5,-0.003 1.7e-4,-0.0278 0,-0.0312 0.007,-0.013 0.0232,-0.0473 0.0312,-0.0625 0.007,1e-4 0.0299,-5e-5 0.0312,0 0.003,-0.003 0.0246,-0.0247 0.0312,-0.0312 0.002,-4e-5 0.0245,2e-5 0.0312,0 10e-4,2.7e-4 0.0285,6e-5 0.0312,0 10e-4,5e-5 0.0239,1e-4 0.0312,0 6e-5,0.007 1.9e-4,0.0295 0,0.0312 0.003,-4e-5 0.0307,-2.9e-4 0.0312,0 -4e-4,0.003 6e-5,0.0284 0,0.0312 0.003,1.1e-4 0.0276,2e-4 0.0312,0 0.0255,0.032 0.071,0.0954 0.0937,0.12499 0.20643,0.27942 0.49788,0.843 0.87499,1.62487 0.80687,1.67302 1.48782,3.72565 1.53125,4.56212 0.0109,0.21052 0.0572,0.3992 0.0937,0.53121 0.008,0.0277 0.0204,0.0665 0.0312,0.0937 0.008,0.0195 0.0232,0.0479 0.0312,0.0625 -3.5e-4,0.0111 3e-4,0.0516 0,0.0625 0.003,-2e-5 0.0275,2.3e-4 0.0312,0 -6e-4,0.003 0,0.0283 0,0.0312 0.003,0 0.0276,2.5e-4 0.0312,0 0.007,-5e-5 0.0298,1e-5 0.0312,0 0.003,0.003 0.0247,0.0247 0.0312,0.0312 0.002,3.1e-4 0.0242,1.1e-4 0.0312,0 0.003,2.6e-4 0.0251,2e-5 0.0312,0 0.007,1.3e-4 0.0293,3.1e-4 0.0312,0 0.0235,-0.007 0.0741,-0.0224 0.0937,-0.0312 0.0328,-0.0218 0.0942,-0.0702 0.12501,-0.0937 0.23513,-0.18932 0.57688,-0.57278 0.99999,-1.1249 1.99765,-2.60664 1.9128,-4.57349 -0.53125,-11.43656 -1.11166,-3.12167 -1.51459,-4.96419 -1.28124,-5.87452 0.0226,-0.0818 0.0603,-0.18327 0.0937,-0.24998 0.006,-0.0108 0.0231,-0.0464 0.0312,-0.0625 0.001,0 0.0239,-8e-5 0.0312,0 -2e-4,-0.002 -7e-5,-0.0242 0,-0.0312 10e-4,0 0.0238,-7e-5 0.0312,0 -3.5e-4,-0.011 3.2e-4,-0.0515 0,-0.0625 0.007,-0.006 0.0287,-0.0284 0.0312,-0.0312 0.005,-0.005 0.026,-0.026 0.0312,-0.0312 0.006,-0.007 0.0285,-0.0288 0.0312,-0.0312 10e-4,-2e-5 0.0239,-9e-5 0.0312,0 6e-5,-0.007 1.9e-4,-0.0295 0,-0.0312 0.003,3e-5 0.0307,3e-4 0.0312,0 -8e-5,-0.003 3.2e-4,-0.0277 0,-0.0312 0.007,2.2e-4 0.0306,3.2e-4 0.0312,0 0.0236,-0.0154 0.076,-0.0502 0.0937,-0.0625 0.001,-2e-5 0.0239,-9e-5 0.0312,0 6e-5,-0.007 1.9e-4,-0.0295 0,-0.0312 0.006,-0.005 0.0248,-0.0255 0.0312,-0.0312 0.0275,-0.0254 0.068,-0.066 0.0937,-0.0937 0.006,-0.007 0.0263,-0.0251 0.0312,-0.0312 0.001,0 0.0239,-9e-5 0.0312,0 -1.8e-4,-0.002 -5e-5,-0.0242 0,-0.0312 10e-4,1e-5 0.0239,-7e-5 0.0313,0 -3.2e-4,-0.011 3.5e-4,-0.0514 0,-0.0625 0.46336,-0.75321 0.3169,-2.42357 -0.46875,-5.65579 -1.03536,-4.25959 -1.03645,-5.7179 0.0312,-7.68686 1.10252,-2.03322 1.05209,-3.46436 -0.375,-8.53055 -1.3408,-4.75945 -1.79788,-6.77064 -1.46875,-7.59312 -1.8e-4,-0.0108 2.8e-4,-0.0514 0,-0.0625 0.006,-0.006 0.0255,-0.026 0.0312,-0.0312 0.003,-0.003 0.0245,-0.0246 0.0312,-0.0312 -2.3e-4,-0.002 -7e-5,-0.0242 0,-0.0312 0.0227,-0.0259 0.0697,-0.0698 0.0937,-0.0937 0.002,-0.005 0.0293,-0.0253 0.0312,-0.0312 0.001,-0.003 -10e-4,-0.0285 0,-0.0312 0.003,4e-5 0.0276,-2.5e-4 0.0312,0 0.0173,-0.0121 0.0693,-0.0468 0.0937,-0.0625 0.0107,-0.006 0.0517,-0.0258 0.0625,-0.0312 0.003,4e-5 0.0277,-1.5e-4 0.0312,0 0.22475,-0.0864 0.5166,-0.12498 0.875,-0.12499 0.38167,1e-5 0.70425,-0.11406 0.9375,-0.31247 0.97451,-0.8858 0.59651,-3.54709 -1.15625,-7.43689 -1.53475,-3.40608 -1.78642,-7.95144 -1.90624,-34.34092 -0.14846,-32.688655 -5.56562,-60.752565 -6.18748,-62.338605 -8.37127,-21.35147 -6.92717,-17.90781 -18.46869,-28.21642 -74.3286,5.0732 -117.71298,13.091813 -158.12444,15.52997 C 175.84135,39.449425 216.65278,33.019882 80.28097,2.2852747 74.308106,0.93914886 67.48476,-0.08929526 61.49978,0.00420474 c -0.1949,0.00304 -0.369311,-0.0068 -0.56249,0 -0.11671,0.0041 -0.25878,-0.00562 -0.375,0 -0.05447,0.00263 -0.10194,-0.00299 -0.15625,0 z M 118.49958,16.815325 c 0.0262,-0.0048 0.0622,0.0024 0.0937,0 0.0841,-0.0064 0.20006,-0.02077 0.28125,0 68.38878,17.492898 59.49706,41.210095 278.53028,13.37389 68.16161,-12.47527 86.47646,-9.96044 79.06222,4.53088 10e-4,0 0.0238,6e-5 0.0312,0 -4.7e-4,0.01086 2.4e-4,0.05128 0,0.0625 0.96488,2.16264 30.38535,48.45568 -2.81249,128.020685 l -46.18734,0.84368 c -8.46395,0.47984 -8.70721,-3.40356 -10.46871,-2.87477 -51.93081,13.14722 -147.49861,15.71046 -208.18677,22.93561 -20.18976,-1.06273 -46.5539,-0.88363 -54.99981,-3.96842 C 123.56384,168.68013 96.405913,39.499427 111.71836,20.939985 c 1.89978,-2.302629 3.37827,-3.91255 6.65622,-4.09342 0.03,-0.0016 0.068,0.0046 0.0937,0 0.009,-0.0016 0.0225,-0.02965 0.0312,-0.03124 z';
+const HEAD='M64 0C56 -2 46 -1 40 2C32 6 26 12 22 20C14 36 6 52 0 64C-4 72 -4 82 2 86C8 92 18 93 26 90C34 88 40 90 46 92C54 94 60 92 64 90';
+const HDET='M29 23c4-3 10-3 14 1M4 75c3 0 6 3 6 7M5 88c6 2 12 2 18 -1';
+const HORN='M37 5C21 2 10 -12 13 -36C19 -20 31 -11 51 -2ZM53 0C63 -6 73 -16 76 -36C82 -18 75 -2 63 5Z';
+const EAR='M57 9C69 2 88 4 100 11C88 19 71 21 59 16Z';
+const CROSS='M26 38h7v-7h7v7h7v7h-7v7h-7v-7h-7z';
+const HCUT='M60 8C66 34 68 62 62 90';
+const LINES='m 359.82137,34.577098 c 0,0 3.79017,9.90522 7.28572,25.156731 m 369.87326,73.550278 c 3.71918,21.85431 4.94415,48.765432 -4.91516,69.309562 m 412.48742,26.654858 c 0,0 32.08987,79.627862 14.47825,136.847502 M 418.86228,47.173406 C 395.33386,58.117442 351.188,59.648856 314.6302,73.558436 389.66531,75.78085 374.47948,70.391697 424.09465,66.808415 m 297.81381,37.474296 c 25.98095,62.267555 -5.47675,82.721344 4.03599,140.876204 m 126.46744,139.60049 c 0,0 249.49792,-19.19393 292.05933,22.81542 m 197.64773,37.112145 c 0,0 9.90652,114.439285 3.66909,148.481355 m 429.67653,92.403881 c 0,0 -4.13133,-7.298163 -57.3633,-2.488022';
+const rg=(id,k,n,en)=>{const v=RG[id];const a=`class="cut" data-cut="${k}" tabindex="0" role="button" aria-label="${n} (${en}), ${cnt(k)} termék"`;return Array.isArray(v)?`<rect ${a} x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}"/>`:`<path ${a} d="${v}"/>`};
+let grass='';{let z=7;const r=()=>(z=z*16807%2147483647)/2147483647;for(let x=60;x<500;x+=5+r()*7){const h=3+r()*7;grass+=`M${x.toFixed(1)} 302l${(r()*3-1.5).toFixed(1)} -${h.toFixed(1)}`}}
+const HIT={tarja:['370,300 540,295 535,490 360,495'],rostelyos:['540,295 722,295 735,380 725,502 535,490'],belszin:['845,285 1005,280 1000,340 855,355'],hatszin:['722,295 845,288 860,355 870,540 725,502 735,380'],farto:['860,355 1000,340 1005,545 870,540'],comb:['1005,280 1100,280 1140,330 1145,545 1005,545'],szegy:['360,495 535,490 525,575 390,580'],oldalas:['535,490 725,502 870,540 860,556 525,575'],labszar:['390,580 525,575 505,628 410,628','960,545 1100,545 1112,600 1010,622']};
+$('#cow').innerHTML=CUTS.map(([k,n,en])=>(HIT[k]||[]).map(pp=>`<polygon class="cut" data-cut="${k}" points="${pp}" tabindex="0" role="button" aria-label="${n} (${en}), ${cnt(k)} termék"/>`).join('')).join('');
+const capt=k=>{const c=CUTS.find(x=>x[0]===k);$('#capt').innerHTML=c?`<b>${c[1]}</b> &nbsp;${c[2]} · ${cnt(k)} termék a pultban`:'<b>Válassz egy vágást</b> &nbsp;a marhán, és megmutatjuk, mi van belőle a pultban.'};
+const pickCut=k=>{st.cut=k;st.k='all';st.o=null;render();chop(()=>document.getElementById('webshop').scrollIntoView({behavior:'instant'}))};
+document.querySelectorAll('.cut').forEach(el=>{
+el.addEventListener('mouseenter',()=>capt(el.dataset.cut));el.addEventListener('focus',()=>capt(el.dataset.cut));
+el.addEventListener('mouseleave',()=>capt(st.cut));el.addEventListener('click',()=>pickCut(el.dataset.cut));
+el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickCut(el.dataset.cut)}})});
+$('#cutchips').innerHTML=CUTS.map(c=>`<button class="chip" data-cut="${c[0]}">${c[1]}</button>`).join('');
+$('#cutchips').addEventListener('click',e=>{const b=e.target.closest('[data-cut]');if(b)pickCut(b.dataset.cut)});
+const pickO=o=>{st.k='angus';st.o=o;st.cut=null;render();chop(()=>document.getElementById('webshop').scrollIntoView({behavior:'instant'}))};
+$('#hflags').innerHTML=ORIG.map(o=>`<button class="chip" data-o="${o[0]}">${flag(o[0])}${o[1]}</button>`).join('');
+$('#hflags').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)pickO(b.dataset.o)});
+$('#orig').innerHTML=ORIG.map(o=>`<div class="oc">${flag(o[0])}<h3>${o[1]}</h3><p>${o[2]}</p><button data-o="${o[0]}">${P.filter(p=>p.k==='angus'&&p.o===o[0]).length} termék megtekintése</button></div>`).join('');
+$('#orig').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)pickO(b.dataset.o)});
+
+/* rotating banner */
+{const ban=$('#ban'),SL=[...ban.querySelectorAll('.sl')],DT=$('#bdots'),rm=matchMedia('(prefers-reduced-motion: reduce)');let bi=0,tm=null,hold=false;
+DT.innerHTML=SL.map((s,i)=>`<button data-i="${i}" aria-label="${i+1}. ajánlat"><i></i></button>`).join('');
+const show=i=>{bi=(i+SL.length)%SL.length;SL.forEach((s,j)=>{const on=j===bi;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));s.inert=!on});DT.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===bi)))};
+const play=()=>{clearInterval(tm);if(!rm.matches&&!hold&&!document.hidden)tm=setInterval(()=>show(bi+1),6500)};
+const go=i=>{show(i);play()};
+DT.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+$('#bprev').addEventListener('click',()=>go(bi-1));$('#bnext').addEventListener('click',()=>go(bi+1));
+ban.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(bi-1);if(e.key==='ArrowRight')go(bi+1)});
+ban.addEventListener('mouseenter',()=>{hold=true;clearInterval(tm)});ban.addEventListener('mouseleave',()=>{hold=false;play()});
+ban.addEventListener('focusin',()=>{hold=true;clearInterval(tm)});ban.addEventListener('focusout',()=>{hold=false;play()});
+document.addEventListener('visibilitychange',play);
+ban.addEventListener('click',e=>{const b=e.target.closest('[data-bcut]');if(b){e.preventDefault();pickCut(b.dataset.bcut)}});
+show(0);play()}
+
+/* shop */
+function render(){
+$('#tabs').innerHTML=CATS.map(c=>`<button class="chip${st.k===c[0]?' on':''}" data-k="${c[0]}">${c[1]} <span style="opacity:.6">${c[0]==='all'?P.length:P.filter(p=>p.k===c[0]).length}</span></button>`).join('');
+const showO=st.k==='angus';
+let oc='';if(showO)oc=`<button class="chip${!st.o?' on':''}" data-o="">Minden ország</button>`+ORIG.map(o=>`<button class="chip${st.o===o[0]?' on':''}" data-o="${o[0]}">${flag(o[0])}${o[1]}</button>`).join('');
+if(st.cut){const c=CUTS.find(x=>x[0]===st.cut);oc+=`<button class="chip on" data-uncut="1">Vágás: ${c[1]} ✕</button>`}
+$('#ochips').innerHTML=oc;
+document.querySelectorAll('.cut').forEach(el=>el.classList.toggle('on',el.dataset.cut===st.cut));
+document.querySelectorAll('#cutchips .chip').forEach(el=>el.classList.toggle('on',el.dataset.cut===st.cut));
+capt(st.cut);
+const q=st.q.trim().toLowerCase();
+let L=P.filter(p=>(st.k==='all'||p.k===st.k)&&(!st.o||p.o===st.o)&&(!st.cut||p.cut===st.cut)&&(!q||(p.n+' '+p.d+' '+(ON[p.o]||'')).toLowerCase().includes(q)));
+if(st.sort==='rec')L=[...L.filter(p=>p.own),...L.filter(p=>!p.own)];if(st.sort==='up')L=[...L].sort((a,b)=>a.p-b.p);if(st.sort==='down')L=[...L].sort((a,b)=>b.p-a.p);
+$('#grid').innerHTML=L.length?L.map(p=>{const ct=p.cut?CUTS.find(c=>c[0]===p.cut)[1]:'';return`<article class="card"><div class="ill">${pic(p)}${flag(p.o)}${ct?`<span class="ct">${ct}</span>`:''}</div><div class="cb"><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><div class="row"><span class="tag"><small>${esc(p.u)}</small></span><span class="soon">Hamarosan</span></div></div></article>`}).join(''):`<div class="empty"><b>Ehhez most nincs termék a pultban.</b><br><button class="btn pri" id="reset" style="margin-top:12px">Szűrők törlése</button></div>`;
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;strike(b,()=>{st.k=b.dataset.k;st.o=null;st.cut=null;render()})});
+$('#ochips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.uncut)st.cut=null;else st.o=b.dataset.o||null;render()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>{st.k=a.dataset.cat;st.o=null;st.cut=null;render()}));
+$('#grid').addEventListener('click',e=>{
+if(e.target.closest('#reset')){st.k='all';st.o=null;st.cut=null;st.q='';$('#q').value='';render();return}
+const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;
+cart[id]=(cart[id]||0)+1;last=id;save();fly(b.closest('.card').querySelector('.ill'),byId[id])});
+
+/* hook + fly */
+const red=matchMedia('(prefers-reduced-motion: reduce)');
+const MEAT={bottle:`<g transform="translate(34 -6) scale(.85)">${BOT('#5a1d12')}</g>`,steak:`<ellipse cx="60" cy="80" rx="44" ry="6" fill="#000" opacity=".15"/><path d="M16 46C12 26 34 12 58 14C88 10 108 26 104 46C100 66 82 76 58 74C32 76 18 64 16 46Z" fill="#f2ddcc"/><path d="M25 46C23 30 40 21 58 22C80 19 96 31 95 46C94 61 78 67 58 66C38 67 27 60 25 46Z" fill="#b3263a"/><path d="M34 34l8 4 5-1M58 28l4 5 9 1M31 50l7-2 4 4M63 57l6-3 8 3M80 39l6 5" stroke="#f2ddcc" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+sausage:`<ellipse cx="60" cy="80" rx="44" ry="6" fill="#000" opacity=".15"/><path d="M24 66C16 18 104 18 96 66" fill="none" stroke="#8a3b25" stroke-width="17" stroke-linecap="round"/><path d="M30 56C30 30 90 30 90 56" fill="none" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>`,
+slices:`<ellipse cx="60" cy="80" rx="44" ry="6" fill="#000" opacity=".15"/><g stroke="#f2ddcc" stroke-width="3"><circle cx="38" cy="50" r="23" fill="#c8495a"/><circle cx="82" cy="50" r="23" fill="#c8495a"/><circle cx="60" cy="44" r="23" fill="#d05666"/></g>`,
+jar:`<ellipse cx="60" cy="80" rx="34" ry="5" fill="#000" opacity=".15"/><rect x="36" y="26" width="48" height="52" rx="9" fill="#c9a07a"/><rect x="33" y="16" width="54" height="13" rx="3" fill="#203BAE"/><rect x="41" y="44" width="38" height="20" rx="2" fill="#fff"/>`};
+const meatOf=p=>p.i==='bottle'?'bottle':p.i==='jar'?'jar':(p.k==='angus'||p.k==='friss')?'steak':p.k==='olasz'?'slices':'sausage';
+function hookUI(chopIt){
+const n=Object.values(cart).reduce((a,b)=>a+b,0);
+$('#cnt').textContent=n;
+const has=last&&cart[last];
+$('#bitem').innerHTML=has?MEAT[meatOf(byId[last])]:'';
+$('#bcuts').innerHTML='';
+const tot=Object.entries(cart).reduce((s,[id,q])=>s+byId[id].p*q,0);
+$('#hlbl').textContent=n?`${n} tétel a deszkán · ${ft(tot)}`:'Üres a deszka';
+$('#hook').setAttribute('aria-label',n?`Kosár: ${n} tétel, ${ft(tot)}`:'Kosár: üres');
+if(chopIt&&has&&!red.matches){
+const k=$('#bcl'),sv=$('#hook svg.bd');
+k.animate([{transform:'rotate(4deg)'},{transform:'rotate(30deg)',offset:.12},{transform:'rotate(-7deg)',offset:.24},{transform:'rotate(26deg)',offset:.42},{transform:'rotate(-7deg)',offset:.54},{transform:'rotate(26deg)',offset:.72},{transform:'rotate(-7deg)',offset:.84},{transform:'rotate(4deg)'}],{duration:1100,easing:'ease-in-out'});
+[.24,.54,.84].forEach((t,i)=>setTimeout(()=>{$('#bcuts').insertAdjacentHTML('beforeend',`<path d="M${36+i*11} 22l-3 22"/>`);sv.animate([{transform:'none'},{transform:'translateY(2px)'},{transform:'none'}],{duration:140})},t*1100));
+}
+}
+function fly(src,p){
+if(red.matches||!src){hookUI(true);return}
+const r=src.getBoundingClientRect(),t=$('#bitem').getBoundingClientRect();
+const tw=60,el=document.createElement('div');el.className='fly';el.style.width=(r.width*.7)+'px';el.innerHTML=`<svg viewBox="0 0 120 90">${MEAT[meatOf(p)]}</svg>`;document.body.appendChild(el);
+const s=tw/(r.width*.7),mx=(r.left+t.left)/2,my=Math.min(r.top,t.top)-120;
+const a=el.animate([{transform:`translate(${r.left+r.width*.15}px,${r.top+r.height*.15}px) scale(1) rotate(0)`},{transform:`translate(${mx}px,${my}px) scale(${(1+s)/2}) rotate(-200deg)`,offset:.55},{transform:`translate(${t.left}px,${t.top}px) scale(${s}) rotate(-360deg)`}],{duration:750,easing:'cubic-bezier(.4,0,.3,1)'});
+a.onfinish=()=>{el.remove();hookUI(true)};
+}
+
+/* cart drawer */
+let view='cart';
+const dlv={haz:['Házhozszállítás','Budapesten, hűtött autóval',1990],bolt:['Személyes átvétel a boltban','Díjmentes',0]};
+const days=()=>{const o=[],d=new Date();d.setHours(12);while(o.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0)o.push(d.toLocaleDateString('hu-HU',{month:'short',day:'numeric',weekday:'long'}))}return o};
+const fd={nev:'',tel:'',email:'',cim:'',mod:'haz',nap:'',fiz:'utanvet',megj:''};
+const sub=()=>Object.entries(cart).reduce((s,[id,q])=>s+byId[id].p*q,0);
+const ship=()=>fd.mod==='haz'?(sub()>=25000?0:dlv.haz[2]):0;
+function drawer(){
+const ids=Object.keys(cart);
+$('#mrail').innerHTML=ids.length?ids.slice(0,6).map(id=>`<div class="mh">${pic(byId[id])}</div>`).join('')+(ids.length>6?`<span>+${ids.length-6}</span>`:''):'<span>Üres a deszka</span>';
+const cb=$('#cbody'),cf=$('#cfoot');
+if(view==='done'){$('#ctitle').textContent='Köszönjük!';return}
+$('#ctitle').textContent=view==='form'?'Szállítás és fizetés':'A deszkádon';
+if(!ids.length){cb.innerHTML='<div class="done"><p><b>Még üres a deszka.</b></p><p>Válassz valamit a pultból, és itt szeleteljük.</p><button class="btn pri" id="toshop">Vásárlás</button></div>';cf.innerHTML='';return}
+const sums=`<div class="sum"><span>Részösszeg</span><span>${ft(sub())}</span></div><div class="sum"><span>Szállítás</span><span>${ship()?ft(ship()):'ingyenes'}</span></div><div class="sum t"><span>Összesen</span><span>${ft(sub()+ship())}</span></div>`;
+if(view==='cart'){
+cb.innerHTML=ids.map(id=>{const p=byId[id];return`<div class="li"><div class="th">${pic(p)}</div><div><b>${esc(p.n)}</b><small>${flag(p.o).replace('class="flag"','class="flag" style="width:18px;height:12px;vertical-align:-1px"')} ${esc(p.u)} · ${ft(p.p)}</small></div><div class="qty"><button data-m="${id}" aria-label="Kevesebb">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="Több">+</button></div><div class="lp"><button data-r="${id}">Levétel a deszkáról</button><span class="tag" style="font-size:16px">${ft(p.p*cart[id])}</span></div></div>`}).join('')+(fd.mod==='haz'&&sub()<25000?`<p class="sample" style="margin-top:12px">Még ${ft(25000-sub())} és ingyenes a házhozszállítás.</p>`:'');
+cf.innerHTML=sums+'<p class="sample">A kimért termékeknél a végösszeg a pontos súly szerint változhat.</p><button class="btn pri" id="next" style="justify-content:center">Tovább a rendeléshez</button>';
+}else{
+const dd=days();if(!fd.nap)fd.nap=dd[0];
+cb.innerHTML=`<form class="f" id="frm" novalidate>
+<label>Név<input id="f-nev" value="${esc(fd.nev)}" autocomplete="name"></label>
+<label>Telefonszám<input id="f-tel" type="tel" value="${esc(fd.tel)}" autocomplete="tel"></label>
+<label>E-mail<input id="f-email" type="email" value="${esc(fd.email)}" autocomplete="email"></label>
+<div class="opts" role="radiogroup" aria-label="Átvétel módja">${Object.entries(dlv).map(([k,v])=>`<label class="opt"><input type="radio" name="mod" value="${k}"${fd.mod===k?' checked':''}><span>${v[0]}<small>${v[1]}${k==='haz'?' · 1 990 Ft, 25 000 Ft felett ingyenes':''}</small></span></label>`).join('')}</div>
+${fd.mod==='haz'?`<label>Szállítási cím<input id="f-cim" value="${esc(fd.cim)}" autocomplete="street-address" placeholder="Irányítószám, utca, házszám"></label>`:''}
+<label>Átvétel napja<select id="f-nap">${dd.map(d=>`<option${fd.nap===d?' selected':''}>${d}</option>`).join('')}</select></label>
+<div class="opts" role="radiogroup" aria-label="Fizetés">${[['utanvet','Készpénz átvételkor'],['kartya','Bankkártya átvételkor']].map(([k,v])=>`<label class="opt"><input type="radio" name="fiz" value="${k}"${fd.fiz===k?' checked':''}><span>${v}</span></label>`).join('')}</div>
+<label>Megjegyzés<textarea id="f-megj" rows="2" placeholder="Pl. 3 cm vastag steaket kérek">${esc(fd.megj)}</textarea></label>
+<p class="err" id="err"></p></form>`;
+cf.innerHTML=sums+'<div style="display:flex;gap:8px"><button class="btn" id="back" style="color:var(--b)">Vissza</button><button class="btn pri" id="send" style="flex:1;justify-content:center">Rendelés leadása</button></div>';
+}
+}
+const grab=()=>{['nev','tel','email','cim','nap','megj'].forEach(k=>{const el=document.getElementById('f-'+k);if(el)fd[k]=el.value})};
+function openCart(){view=view==='done'?'cart':view;drawer();$('#cart').classList.add('open');$('#scrim').classList.add('open');$('#cart').setAttribute('aria-hidden','false');setTimeout(()=>$('#close').focus(),50)}
+function closeCart(){$('#cart').classList.remove('open');$('#scrim').classList.remove('open');$('#cart').setAttribute('aria-hidden','true');$('#hook').focus()}
+$('#hook').addEventListener('click',openCart);$('#close').addEventListener('click',closeCart);$('#scrim').addEventListener('click',closeCart);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cart').classList.contains('open'))closeCart()});
+$('#cart').addEventListener('change',e=>{if(e.target.name==='mod'){grab();fd.mod=e.target.value;drawer()}if(e.target.name==='fiz')fd.fiz=e.target.value});
+$('#cart').addEventListener('click',e=>{
+const t=e.target.closest('button');if(!t)return;
+if(t.dataset.p){cart[t.dataset.p]++;}
+else if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m]}
+else if(t.dataset.r){delete cart[t.dataset.r]}
+else if(t.id==='toshop'){closeCart();chop(()=>document.getElementById('webshop').scrollIntoView({behavior:'instant'}));return}
+else if(t.id==='next'){view='form'}
+else if(t.id==='back'){grab();view='cart'}
+else if(t.id==='send'){grab();
+const er=!fd.nev.trim()?'Add meg a neved.':!/^[+\d][\d\s/-]{7,}$/.test(fd.tel.trim())?'Adj meg egy érvényes telefonszámot.':!/^\S+@\S+\.\S+$/.test(fd.email.trim())?'Adj meg egy érvényes e-mail címet.':fd.mod==='haz'&&fd.cim.trim().length<6?'Add meg a szállítási címet.':'';
+if(er){$('#err').textContent=er;return}
+const no='DB-'+String(Date.now()).slice(-6),tot=sub()+ship(),n=Object.values(cart).reduce((a,b)=>a+b,0);
+cart={};last=null;save();hookUI(false);view='done';drawer();
+$('#cbody').innerHTML=`<div class="done"><img src="img/logo-blue.png" alt="" style="width:120px;margin:0 auto 12px"><p>Rendelésszám</p><p class="no">${no}</p><p>${n} tétel · ${ft(tot)}<br>${esc(dlv[fd.mod][0])}, ${esc(fd.nap)}</p><p class="sample">Ez a webshop bemutató változata: a rendelés nem jut el hozzánk, és nem kerül rögzítésre.</p></div>`;
+$('#cfoot').innerHTML='<button class="btn pri" id="toshop" style="justify-content:center">Vissza a pulthoz</button>';return}
+else return;
+save();hookUI(false);drawer()});
+
+/* menu cleaver */
+const MS='nav.main a,.subnav a,#tabs .chip';
+const mc=$('#mc'),mcs=mc.querySelector('svg');let mcOn=null;
+const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mcPlace(el){const r=el.getBoundingClientRect(),w=58,h=w*34/60;mc.style.transform=`translate(${r.left+r.width/2-w*.33}px,${r.top-h*.88+5}px)`}
+function mcIn(el){if(rm())return;mcOn=el;mcPlace(el);mc.style.opacity=1;mcs.animate([{transform:'rotate(75deg)',opacity:0},{transform:'rotate(-7deg)',opacity:1,offset:.7},{transform:'rotate(2deg)',offset:.86},{transform:'rotate(0)',opacity:1}],{duration:320,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});el.animate([{transform:'none'},{transform:'translateY(2px)'},{transform:'none'}],{duration:180,delay:220})}
+function mcOut(){mcOn=null;mcs.animate([{transform:'rotate(0)',opacity:1},{transform:'rotate(55deg)',opacity:0}],{duration:200,fill:'forwards'})}
+function strike(el,cb){if(rm()){cb();return}mcPlace(el);mc.style.opacity=1;mcs.animate([{transform:'rotate(85deg)',opacity:1},{transform:'rotate(-9deg) translateY(5px)',offset:.6},{transform:'rotate(0)',opacity:1}],{duration:260,easing:'ease-in',fill:'forwards'});setTimeout(()=>{el.classList.remove('nv-hit');void el.offsetWidth;el.classList.add('nv-hit')},150);setTimeout(()=>{mcOut();cb()},420)}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest(MS);if(el&&el!==mcOn)mcIn(el)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest(MS);if(el&&mcOn===el&&!el.contains(e.relatedTarget))mcOut()});
+addEventListener('scroll',()=>{if(mcOn)mcOut()},{passive:true});
+/* cleaver page transition */
+let busy=false;
+function chop(go){
+const o=$('#chop');if(matchMedia('(prefers-reduced-motion: reduce)').matches||busy||!o.animate){go();return}
+busy=true;o.getAnimations({subtree:true}).forEach(a=>a.cancel());o.style.display='block';
+const T=o.querySelector('.ct'),Bt=o.querySelector('.cb2'),K=o.querySelector('.cleaver'),L=o.querySelector('.seam'),E={easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'};
+T.animate([{transform:'translateY(-100%)'},{transform:'none'}],{duration:260,...E});
+Bt.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:260,...E});
+K.animate([{transform:'rotate(85deg)',opacity:0,offset:0},{transform:'rotate(85deg)',opacity:1,offset:.4},{transform:'rotate(-3deg)',offset:.88},{transform:'rotate(0)',opacity:1}],{duration:640,easing:'cubic-bezier(.6,0,.95,.5)',fill:'forwards'}).onfinish=()=>{
+go();
+o.animate([{transform:'none'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'none'}],{duration:220});
+L.animate([{transform:'scaleX(0)',opacity:1},{transform:'scaleX(1)',opacity:1,offset:.4},{transform:'scaleX(1)',opacity:0}],{duration:520,fill:'forwards'});
+setTimeout(()=>{
+T.animate([{transform:'none'},{transform:'translateY(-102%)'}],{duration:460,...E});
+Bt.animate([{transform:'none'},{transform:'translateY(102%)'}],{duration:460,...E});
+K.animate([{transform:'rotate(0)',opacity:1},{transform:'translateY(-30vh) rotate(40deg)',opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{o.style.display='none';busy=false};
+},300)};
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();const go=()=>chop(()=>t.scrollIntoView({behavior:'instant',block:'start'}));a.matches(MS)?strike(a,go):go()});
+render();hookUI(false);
+}
+</script>
+</body>
+</html>
